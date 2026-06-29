@@ -1,0 +1,1521 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الـ Sport Animation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .active-tab {
+            background: linear-gradient(135deg, #ff6b3b 0%, #ff8838 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 107, 59, 0.35);
+        }
+        .active-lang-btn {
+            background-color: #ff6b3b;
+            color: white;
+            border-color: #ff6b3b;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen pb-16">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 px-4 py-3 shadow-sm">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-orange-500 to-amber-500 text-white p-2 rounded-xl shadow-md">
+                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-slate-900 leading-tight">دليل الـ Sport Animation</h1>
+                </div>
+            </div>
+            <!-- Global Show Selector -->
+            <div class="flex items-center gap-1">
+                <span class="text-[10px] text-slate-500 font-bold hidden sm:inline">عرض الليلة:</span>
+                <select id="globalShowSelector" onchange="updateAllDynamicShows()" class="bg-slate-100 border border-slate-200 text-slate-800 text-[11px] rounded-lg p-1.5 focus:outline-none font-bold">
+                    <option value="Fakir Show">السبت - Fakir Show</option>
+                    <option value="Fire Show" selected>الأحد - Fire Show</option>
+                    <option value="Music Show">الاثنين - Music Show</option>
+                    <option value="Karaoke">الثلاثاء - Karaoke</option>
+                    <option value="Mr. Hotel Show">الأربعاء - Mr. Hotel</option>
+                    <option value="Oriental Show">الخميس - Oriental</option>
+                    <option value="Miss Hotel Show">الجمعة - Miss Hotel Show</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-4xl mx-auto px-4 mt-3">
+
+        <!-- SEARCH BAR -->
+        <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-100 mb-3">
+            <div class="relative">
+                <input type="text" id="globalSearch" oninput="performSearch()" placeholder="ابحث عن أي كلمة، لغة، نطق، أو نشاط..." 
+                       class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 pl-4 pr-9 text-xs focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white transition-all text-right" dir="rtl">
+                <span class="absolute right-3 top-3 text-slate-400">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+            </div>
+        </div>
+
+        <!-- NAVIGATION GRID -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4">
+            <button onclick="switchTab(1)" id="tab-1" class="active-tab p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                <span>الأساسيات الفورية</span>
+            </button>
+            <button onclick="switchTab(2)" id="tab-2" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>مبيعات التومبولا</span>
+            </button>
+            <button onclick="switchTab(3)" id="tab-3" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                <span>أهم 50 جملة</span>
+            </button>
+            <button onclick="switchTab(4)" id="tab-4" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                <span>أسئلة التعارف</span>
+            </button>
+            <button onclick="switchTab(5)" id="tab-5" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="dumbbell" class="w-4 h-4"></i>
+                <span>الأنشطة الرياضية</span>
+            </button>
+            <button onclick="switchTab(6)" id="tab-6" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="book" class="w-4 h-4"></i>
+                <span>القاموس الشامل</span>
+            </button>
+            <button onclick="switchTab(7)" id="tab-7" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="hash" class="w-4 h-4"></i>
+                <span>الأرقام 1 - 50</span>
+            </button>
+            <button onclick="switchTab(8)" id="tab-8" class="bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <span>أيام الأسبوع</span>
+            </button>
+        </div>
+
+        <!-- ==================== SECTION 1: الأساسيات الفورية ==================== -->
+        <div id="content-1" class="section-card block space-y-3">
+            
+            <!-- Language Switcher Row -->
+            <div class="bg-white p-2 rounded-xl border border-slate-100 shadow-sm flex gap-1.5 overflow-x-auto" dir="rtl">
+                <button onclick="switchEssentialLang('eng')" id="ebtn-eng" class="active-lang-btn border text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇬🇧 ENG</button>
+                <button onclick="switchEssentialLang('ita')" id="ebtn-ita" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇮🇹 ITA</button>
+                <button onclick="switchEssentialLang('fra')" id="ebtn-fra" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇫🇷 FRA</button>
+                <button onclick="switchEssentialLang('ger')" id="ebtn-ger" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇩🇪 GER</button>
+                <button onclick="switchEssentialLang('rus')" id="ebtn-rus" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇷🇺 RUS</button>
+                <button onclick="switchEssentialLang('pol')" id="ebtn-pol" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇵🇱 POL</button>
+                <button onclick="switchEssentialLang('cz')" id="ebtn-cz" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇨🇿 CZ</button>
+                <button onclick="switchEssentialLang('svk')" id="ebtn-svk" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇸🇰 SVK</button>
+                <button onclick="switchEssentialLang('ukr')" id="ebtn-ukr" class="border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition">🇺🇦 UKR</button>
+            </div>
+
+            <!-- Essential Cards Containers -->
+            <div id="essentialsContentContainer">
+                <!-- Dynamically populated from JS structure -->
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 2: مبيعات التومبولا ==================== -->
+        <div id="content-2" class="section-card hidden space-y-3">
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm space-y-3" id="tombolaSalesContainer">
+                <!-- Dynamically populated with 9-language direct sales pitches -->
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 3: أهم 50 جملة ==================== -->
+        <div id="content-3" class="section-card hidden space-y-3">
+            
+            <div class="flex gap-1.5 overflow-x-auto pb-1" dir="rtl">
+                <button onclick="filterPhrases('all')" id="phrase-tab-all" class="bg-orange-500 text-white text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold">الكل</button>
+                <button onclick="filterPhrases('welcome')" id="phrase-tab-welcome" class="bg-white text-slate-600 text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold border">الترحيب والتعارف</button>
+                <button onclick="filterPhrases('hotel')" id="phrase-tab-hotel" class="bg-white text-slate-600 text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold border">الفندق والخدمات</button>
+                <button onclick="filterPhrases('activities')" id="phrase-tab-activities" class="bg-white text-slate-600 text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold border">الأنشطة والشوهات</button>
+            </div>
+
+            <!-- Language selector for the 50 phrases -->
+            <div class="bg-slate-800 text-white p-2.5 rounded-xl flex gap-1.5 overflow-x-auto" dir="rtl">
+                <span class="text-[11px] font-bold text-orange-400 self-center shrink-0">عرض اللغة:</span>
+                <button onclick="changePhraseLang('eng')" id="pbtn-eng" class="bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇬🇧 ENG</button>
+                <button onclick="changePhraseLang('ita')" id="pbtn-ita" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇮🇹 ITA</button>
+                <button onclick="changePhraseLang('fra')" id="pbtn-fra" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇫🇷 FRA</button>
+                <button onclick="changePhraseLang('ger')" id="pbtn-ger" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇩🇪 GER</button>
+                <button onclick="changePhraseLang('rus')" id="pbtn-rus" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇷🇺 RUS</button>
+                <button onclick="changePhraseLang('pol')" id="pbtn-pol" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇵🇱 POL</button>
+                <button onclick="changePhraseLang('cz')" id="pbtn-cz" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇨🇿 CZ</button>
+                <button onclick="changePhraseLang('svk')" id="pbtn-svk" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇸🇰 SVK</button>
+                <button onclick="changePhraseLang('ukr')" id="pbtn-ukr" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇺🇦 UKR</button>
+            </div>
+
+            <div class="space-y-2.5" id="phrasesListContainer">
+                <!-- Dynamically populated with Arabic translation and Arabic pronunciation -->
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 4: أسئلة التعارف ==================== -->
+        <div id="content-4" class="section-card hidden space-y-3">
+            
+            <div class="bg-slate-800 text-white p-2.5 rounded-xl flex gap-1.5 overflow-x-auto" dir="rtl">
+                <span class="text-[11px] font-bold text-orange-400 self-center shrink-0">اختر لغة الأسئلة:</span>
+                <button onclick="changeIntroLang('eng')" id="iqbtn-eng" class="bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇬🇧 ENG</button>
+                <button onclick="changeIntroLang('ita')" id="iqbtn-ita" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇮🇹 ITA</button>
+                <button onclick="changeIntroLang('fra')" id="iqbtn-fra" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇫🇷 FRA</button>
+                <button onclick="changeIntroLang('ger')" id="iqbtn-ger" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇩🇪 GER</button>
+                <button onclick="changeIntroLang('rus')" id="iqbtn-rus" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇷🇺 RUS</button>
+                <button onclick="changeIntroLang('pol')" id="iqbtn-pol" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇵🇱 POL</button>
+                <button onclick="changeIntroLang('cz')" id="iqbtn-cz" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇨🇿 CZ</button>
+                <button onclick="changeIntroLang('svk')" id="iqbtn-svk" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇸🇰 SVK</button>
+                <button onclick="changeIntroLang('ukr')" id="iqbtn-ukr" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇺🇦 UKR</button>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm space-y-4" id="introQuestionsContainer">
+                <!-- Dynamic questions with Arabic translation and Arabic pronunciation -->
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 5: الأنشطة الرياضية ==================== -->
+        <div id="content-5" class="section-card hidden space-y-3">
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm space-y-4" id="sportsContainer">
+                <!-- Dynamic sports pitches -->
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 6: القاموس الشامل ==================== -->
+        <div id="content-6" class="section-card hidden space-y-3">
+            <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500">البحث والتصفية بالقاموس:</span>
+                    <input type="text" id="vocabSearchInput" oninput="filterVocabTable()" placeholder="ابحث عن مصطلح..." class="border rounded-md px-2.5 py-1 text-xs focus:outline-none w-40">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-right border-collapse" id="vocabTable">
+                        <thead>
+                            <tr class="bg-slate-50 border-b text-slate-900 font-bold">
+                                <th class="p-2 text-right">عربي</th>
+                                <th class="p-2 text-center" id="vocabTableLangHeader">المصطلح بالأجنبي</th>
+                                <th class="p-2 text-left">النطق بالعربية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <!-- Populated dynamically and reacts to Tab 1 active language selection -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 7: الأرقام من 1 إلى 50 ==================== -->
+        <div id="content-7" class="section-card hidden space-y-3">
+            <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm space-y-3">
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-1 max-h-40 overflow-y-auto p-1 bg-slate-50 rounded-lg">
+                    <script>
+                        for(let i=1; i<=50; i++) {
+                            document.write(`<button onclick="showNumber(${i})" class="w-full py-1.5 text-xs font-bold bg-white border rounded hover:bg-orange-500 hover:text-white transition">${i}</button>`);
+                        }
+                    </script>
+                </div>
+
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-2 text-xs" id="numberOutputBox">
+                    <div class="flex justify-between items-center border-b border-orange-200 pb-1.5">
+                        <span class="font-bold text-orange-900" id="numTitle">الرقم المختار: 1</span>
+                    </div>
+                    <div class="space-y-1.5 text-slate-800" id="numBody">
+                        <!-- Populated via script -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SECTION 8: أيام الأسبوع ==================== -->
+        <div id="content-8" class="section-card hidden space-y-3">
+            
+            <div class="bg-slate-800 text-white p-2.5 rounded-xl flex gap-1.5 overflow-x-auto" dir="rtl">
+                <span class="text-[11px] font-bold text-orange-400 self-center shrink-0">اختر لغة الأيام:</span>
+                <button onclick="changeDaysLang('eng')" id="dbtn-eng" class="bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇬🇧 ENG</button>
+                <button onclick="changeDaysLang('ita')" id="dbtn-ita" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇮🇹 ITA</button>
+                <button onclick="changeDaysLang('fra')" id="dbtn-fra" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇫🇷 FRA</button>
+                <button onclick="changeDaysLang('ger')" id="dbtn-ger" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇩🇪 GER</button>
+                <button onclick="changeDaysLang('rus')" id="dbtn-rus" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇷🇺 RUS</button>
+                <button onclick="changeDaysLang('pol')" id="dbtn-pol" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇵🇱 POL</button>
+                <button onclick="changeDaysLang('cz')" id="dbtn-cz" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇨🇿 CZ</button>
+                <button onclick="changeDaysLang('svk')" id="dbtn-svk" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇸🇰 SVK</button>
+                <button onclick="changeDaysLang('ukr')" id="dbtn-ukr" class="bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0">🇺🇦 UKR</button>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-slate-100 shadow-sm overflow-x-auto">
+                <table class="w-full text-xs text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b text-slate-900 font-bold">
+                            <th class="p-2 text-right">عربي</th>
+                            <th class="p-2 text-center" id="daysTableLangHeader">الأيام بالأجنبي</th>
+                            <th class="p-2 text-left">النطق بالعربية</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700" id="daysTableBody">
+                        <!-- Populated dynamically via JS to guarantee complete coverage and clean styling -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TOAST MESSAGE -->
+    <div id="toastBox" class="fixed bottom-4 left-4 right-4 bg-slate-900 text-white p-3 rounded-xl text-center text-xs font-semibold shadow-lg transition-transform translate-y-24 z-50 max-w-sm mx-auto">
+        تم نسخ نص الدعوة إلى الحافظة بنجاح! 📋
+    </div>
+
+    <!-- CODE DATABASE & ENGINES -->
+    <script>
+        // Global State variables
+        let currentPhraseLanguage = 'eng';
+        let currentEssentialLanguage = 'eng';
+        let currentIntroLanguage = 'eng';
+        let currentDaysLanguage = 'eng';
+
+        // 1. Languages Database
+        const languagesData = {
+            eng: {
+                name: "🇬🇧 الإنجليزية (English)",
+                opening: "Hello! How are you? I am learning English!",
+                openingPron: "هِلو! هاو آر يو؟ آي آم ليرنينج إنجلش!",
+                welcome: "Hello / Welcome", welcomePron: "هِلو / ويلكم",
+                morning: "Good morning", morningPron: "جود مورنينج",
+                evening: "Good evening", eveningPron: "جود إيفنينج",
+                niceDay: "Have a nice day", niceDayPron: "هاف أ نايس داي",
+                enjoy: "Enjoy your meal", enjoyPron: "إنجوي يور ميل",
+                howAreYou: "How are you?", howAreYouPron: "هاو آر يو؟",
+                howAreYouReply: "I am fine, thank you", howAreYouReplyPron: "آي آم فاين، ثانك يو",
+                thanks: "Thank you", thanksPron: "ثانك يو",
+                welcomeBack: "You are welcome", welcomeBackPron: "يو آر ويلكم",
+                problems: "Are there any problems with your room, food or service?",
+                problemsPron: "آر ذير إني بروبلمز وذ يور روم، فود أور سيرفس؟",
+                dynamicShowTemplate: "Our show tonight is the [Show] at 9:00 PM.",
+                dynamicShowPron: "آوار شو تونايت إز ذي [Show] آت ناين بي إم."
+            },
+            ita: {
+                name: "🇮🇹 الإيطالية (Italian)",
+                opening: "Ciao! Come stai? Sto imparando l'italiano!",
+                openingPron: "تشاو! كومي ستاي؟ ستو إمباراندو ليتاليانو!",
+                welcome: "Ciao / Benvenuti", welcomePron: "تشاو / بنفينوتي",
+                morning: "Buongiorno", morningPron: "بونجورنو",
+                evening: "Buonasera", eveningPron: "بوناسيرا",
+                niceDay: "Buona giornata", niceDayPron: "بونا جورناطا",
+                enjoy: "Buon appetito", enjoyPron: "بون أبيتيِتو",
+                howAreYou: "Come stai?", howAreYouPron: "كومي ستاي؟",
+                howAreYouReply: "Sto bene, grazie", howAreYouReplyPron: "ستو بيني، جراتسيه",
+                thanks: "Grazie", thanksPron: "جراتسيه",
+                welcomeBack: "Prego", welcomeBackPron: "بريغو",
+                problems: "Ci sono problemi con la camera, il cibo o il servizio?",
+                problemsPron: "تشي سونو بروبليمي كون لا كاميرا، إيل تشيبو أور إيل سيرفيتسيو؟",
+                dynamicShowTemplate: "Stasera alle nove abbiamo [Show].",
+                dynamicShowPron: "ستاسيرا آلِّه نوفي أبّيآمو [Show]."
+            },
+            fra: {
+                name: "🇫🇷 الفرنسية (French)",
+                opening: "Salut! Comment ça va? J'apprends le français!",
+                openingPron: "سالو! كومان سا فا؟ جابراند لو فرانسيه!",
+                welcome: "Salut / Bienvenue", welcomePron: "سالو / بيانفينو",
+                morning: "Bonjour", morningPron: "بونجور",
+                evening: "Bonsoir", eveningPron: "بونسوار",
+                niceDay: "Bonne journée", niceDayPron: "بون جورنيه",
+                enjoy: "Bon appétit", enjoyPron: "بون أبيتيه",
+                howAreYou: "Comment ça va?", howAreYouPron: "كومان سا فا؟",
+                howAreYouReply: "Ça va bien, merci", howAreYouReplyPron: "سا فا بيان، ميرسي",
+                thanks: "Merci", thanksPron: "ميرسي",
+                welcomeBack: "De rien", welcomeBackPron: "دو ريان",
+                problems: "Y a-t-il des problèmes avec la chambre, la nourriture ou le service?",
+                problemsPron: "إي آ تيل دي بروبليم افيك لا شامبر، لا نورتير أو لو سيرفيس؟",
+                dynamicShowTemplate: "Ce soir à neuf heures nous avons le [Show].",
+                dynamicShowPron: "سو سوار آ نوفير نو زافون لو [Show]."
+            },
+            ger: {
+                name: "🇩🇪 الألمانية (German)",
+                opening: "Hallo! Wie geht's? Ich lerne Deutsch!",
+                openingPron: "هالو! في جيتس؟ إيش ليرنه دويتش!",
+                welcome: "Hallo / Willkommen", welcomePron: "هالو / فيلكومن",
+                morning: "Guten Morgen", morningPron: "جوتن مورجن",
+                evening: "Guten Abend", eveningPron: "جوتن آبند",
+                niceDay: "Schönen Tag", niceDayPron: "شونين تاغ",
+                enjoy: "Guten Appetit", enjoyPron: "جوتن أبيتيت",
+                howAreYou: "Wie geht's?", howAreYouPron: "في جيتس؟",
+                howAreYouReply: "Gut, danke", howAreYouReplyPron: "غوت، دانكه",
+                thanks: "Danke", thanksPron: "دانكه",
+                welcomeBack: "Bitte sehr", welcomeBackPron: "بِته زير",
+                problems: "Gibt es Probleme mit dem Zimmer, dem Essen oder dem Service?",
+                problemsPron: "جيبت إس بروبليمي مِت ديم تسيمر، ديم ايسن أودر ديم سيرفس؟",
+                dynamicShowTemplate: "Heute Abend um neun Uhr haben wir die [Show].",
+                dynamicShowPron: "هويته آبند أوم نوين أور هابن فير دي [Show]."
+            },
+            rus: {
+                name: "🇷🇺 الروسية (Russian)",
+                opening: "Привет! Как дела? Я учу русский!",
+                openingPron: "بريفيت! كاك ديلا؟ يا أوتشو روسكي!",
+                welcome: "Привет / Добро пожаловать", welcomePron: "بريفيت / دابرو باجالافات",
+                morning: "Доброе утро", morningPron: "دابراي أوترا",
+                evening: "Добрый вечер", eveningPron: "دوبري فيتشر",
+                niceDay: "Хорошего дня", niceDayPron: "خاروشيفو دنيا",
+                enjoy: "Приятного аппетита", enjoyPron: "برياتنافو أبيتيتّا",
+                howAreYou: "Как дела?", howAreYouPron: "كاك ديلا؟",
+                howAreYouReply: "Хорошо, спасибо", howAreYouReplyPron: "خاراشو، سباسيبا",
+                thanks: "Спасибо", thanksPron: "سباسيبا",
+                welcomeBack: "Пожалуйста", welcomeBackPron: "باجالوستا",
+                problems: "Есть ли проблемы с номером, едой или обслуживанием?",
+                problemsPron: "يست لي بروبليمي س نوميروم، يدوي إيلي أبسلوجيفانيم؟",
+                dynamicShowTemplate: "Сегодня вечером в девять часов у нас [Show].",
+                dynamicShowPron: "سيفودنيا فيتشر ف ديفيات تشاسوف أو ناس [Show]."
+            },
+            pol: {
+                name: "🇵🇱 البولندية (Polish)",
+                opening: "Cześć! Jak się masz? Uczę się polskiego!",
+                openingPron: "تشِشت! ياك شي ماش؟ أوتشه شيه بولسكيجو!",
+                welcome: "Cześć / Witamy", welcomePron: "تشِشت / فيتامي",
+                morning: "Dzień dobry", morningPron: "جين دوبرى",
+                evening: "Dobry wieczór", eveningPron: "دوبرى فيتشور",
+                niceDay: "Miłego dnia", niceDayPron: "ميوِغو دنيا",
+                enjoy: "Smacznego", enjoyPron: "سماتشنيجو",
+                howAreYou: "Jak się masz?", howAreYouPron: "ياك شي ماش؟",
+                howAreYouReply: "Dobrze, dziękuję", howAreYouReplyPron: "دوبرجيه، جينكويا",
+                thanks: "Dziękuję", thanksPron: "جينكويا",
+                welcomeBack: "Proszę bardzo", welcomeBackPron: "بروشه باردزو",
+                problems: "Czy są jakieś problemy z pokojem, jedzeniem lub obsługą?",
+                problemsPron: "تشي سون ياكيش بروبليمي ز بوكوييم، ييدزينييم لوب اوبسوجو؟",
+                dynamicShowTemplate: "Dziś wieczorem o dziewiątej mamy [Show].",
+                dynamicShowPron: "جيس فيتشورِم أو دجيفيونتي مامي [Show]."
+            },
+            cz: {
+                name: "🇨🇿 التشيكية (Czech)",
+                opening: "Ahoj! Jak se máš? Učím se česky!",
+                openingPron: "أهوي! ياك سي ماش؟ أوتشيم سي تشيسكي!",
+                welcome: "Ahoj / Vítejte", welcomePron: "أهوي / فيتيتيه",
+                morning: "Dobrý den", morningPron: "دوبرى دين",
+                evening: "Dobrý večer", eveningPron: "دوبرى فيتشر",
+                niceDay: "Hezký den", niceDayPron: "هيزكي دين",
+                enjoy: "Dobrou chuť", enjoyPron: "دوبرو خوت",
+                howAreYou: "Jak se máš?", howAreYouPron: "ياك سي ماش؟",
+                howAreYouReply: "Dobře, děkuji", howAreYouReplyPron: "دوبرجيه، ديكوي",
+                thanks: "Děkuji", thanksPron: "ديكوي",
+                welcomeBack: "Prosím", welcomeBackPron: "بروسيم",
+                problems: "Máte nějaké problémy s pokojem, jídlem nebo službami?",
+                problemsPron: "ماتيه نياكيه بروبليمي س بوكوييم، ييدليم نيبو سلوجبامي؟",
+                dynamicShowTemplate: "Dnes večer v devět hodin máme [Show].",
+                dynamicShowPron: "دنيس فيتشر ف ديفيت هودين مامي [Show]."
+            },
+            svk: {
+                name: "🇸🇰 السلوفاكية (Slovak)",
+                opening: "Ahoj! Ako sa máš? Učím sa po slovensky!",
+                openingPron: "أهوي! أكو سا ماش؟ أوتشيم سا بو سلوفينسكي!",
+                welcome: "Ahoj / Vitajte", welcomePron: "أهوي / فيتايتيه",
+                morning: "Dobrý deň", morningPron: "دوبرى دين",
+                evening: "Dobrý večer", eveningPron: "دوبرى فيتشر",
+                niceDay: "Pekný deň", niceDayPron: "بِكني دين",
+                enjoy: "Dobrú chuť", enjoyPron: "دوبرو خوت",
+                howAreYou: "Ako sa máš?", howAreYouPron: "أكو سا ماش؟",
+                howAreYouReply: "Dobre, ďakujem", howAreYouReplyPron: "دوبريه، جاكويم",
+                thanks: "Ďakujem", thanksPron: "جاكويم",
+                welcomeBack: "Prosím", welcomeBackPron: "بروسيم",
+                problems: "Máte nejaké problémy s izbou, jedlom alebo službami?",
+                problemsPron: "ماتيه نياكيه بروبليمي س إيزبو، ييدلوم نيبو سلوجبامي؟",
+                dynamicShowTemplate: "Dnes večer o deviatej máme [Show].",
+                dynamicShowPron: "دنيس فيتشر أو ديفياتيي مامي [Show]."
+            },
+            ukr: {
+                name: "🇺🇦 الأوكرانية (Ukrainian)",
+                opening: "Привіт! Як справи? Я вчу українську!",
+                openingPron: "بريفيت! ياك سبрафи؟ يا أوتشو أوكرائينسكو!",
+                welcome: "Привіт / Ласкаво просимо", welcomePron: "بريفيت / لاسكافو بروسيمو",
+                morning: "Доброго ранку", morningPron: "دوبروهو رانكو",
+                evening: "Добрий вечір", eveningPron: "دوبري فيتشير",
+                niceDay: "Гарного дня", niceDayPron: "هارнوهو دنيا",
+                enjoy: "Смачного", enjoyPron: "سماتشنوهو",
+                howAreYou: "Як справи?", howAreYouPron: "ياك سبرافي؟",
+                howAreYouReply: "Добре, дякую", howAreYouReplyPron: "دوبريه، دياكويو",
+                thanks: "Дякую", thanksPron: "دياكويو",
+                welcomeBack: "Будь ласка", welcomeBackPron: "بودي لاسكا",
+                problems: "Чи є якісь проблеми з номером, їжею або обслуговуванням?",
+                problemsPron: "تشي يي ياكيش بروبليمي ز نوميروم، ييجويو أبو اوبسلوجوفانييم?",
+                dynamicShowTemplate: "Сьогодні ввечері о дев'ятій годині у нас [Show].",
+                dynamicShowPron: "سيوهودني فيفيتشيري أو ديفياتيي هوديني أو ناس [Show]."
+            }
+        };
+
+        // 2. Tombola Sales pitches
+        const tombolaPitches = {
+            eng: { title: "🇬🇧 English Pitch", text: "Do you want to play Tombola? You can buy 1 ticket for 3$ or 2 tickets for 5$. You can choose any available numbers you want. It is a game of luck: sometimes you win, sometimes you don't. The prizes are fantastic, you can win a T-shirt, a cap or a hotel mug!", pron: "دو يو وونت تو بلاي تومبولا؟ يو كان باي وان تيكيت فور ثري دولارز أور تو تيكيتس فور فايف دولارز. يو كان تشوز إني أفيليبل نمبرز يو وونت. إتس أ جيم اوف لاك: سام تايمز يو وين، سام تايمز يو دونت! ذا برايزس آر فانتاستيك، يو كان وين أ تيشرت، أ كاب أور أ هوتيل مج!" },
+            ita: { title: "🇮🇹 Italiano Pitch", text: "Vuoi giocare alla Tombola? Puoi comprare un biglietto per 3$ o due biglietti per 5$. Scegli tu qualsiasi numero disponibile che desideri. È un gioco di fortuna: a volte si vince e a volte no. I premi sono fantastici: una maglietta, un cappellino o una tazza!", pron: "فووي جوكاري آلّا تومبولا؟ بوي كومبراري أون بيلّييتو بير تري دولارز أوش دوي بيلّييتي بير فايف دولارز. شيلّي تو كوالسياسي نوميرو ديسبونيبيليه ديزيديري. إي أون جوكو دي فورتونا: آ فولتي سي فينتشي إي آ فولتي نو. إي بريمي سونو فانتاستيتشي: مالييتا، كابّيلّينو أوش تاتسا!" },
+            fra: { title: "🇫🇷 Français Pitch", text: "Voulez-vous jouer à la Tombola? Un ticket pour 3$ ou deux tickets pour 5$. Vous choisissez le numéro disponible de votre choix. C'est un jeu de hasard: parfois on gagne, parfois non. Les prix sont super: un t-shirt, une casquette ou un mug!", pron: "فوليه فو جوييه آ لا تومبولا؟ أن تيكيه بور ثري دولارز أو دو تيكيه بور فايف دولارز. فو شوازيسيه لو نوميرو ديسبونيبيل دو فوتر شوا. سيه أن جو دو هازار: بارفوا أون غانييه، بارفوا نو. لي بري سون سوبر: أن تيشرت، كاسكيت أو مغ!" },
+            ger: { title: "🇩🇪 Deutsch Pitch", text: "Möchten Sie Tombola spielen? Ein Ticket kostet 3$, zwei Tickets kosten 5$. Sie wählen jede freie Nummer, die Sie möchten. Es ist ein Glücksspiel: manchmal gewinnt man, manchmal nicht. Die Preise sind toll: ein T-Shirt, eine Kappe oder eine Tasse!", pron: "موشتن زي تومبولا شبيلن؟ أين تيكيت كوستيت تري دولارز، تسفاي تيكيتس كوستان فايف دولارز. زي فيلن ييده فرايه نومر دي زي موشتن. إس إست أين جلوكس-شبيل: زام تايمز جيفينت مان، زام تايمز نيشت. دي برايزه سن تولي: تيشرت، كابه أودر تاسه!" },
+            rus: { title: "🇷🇺 Русский Pitch", text: "Хотите сыграть в Лотерею? Один билет стоит 3$, два билета — 5$. Вы сами выбираете любой свободный номер. Это игра на удачу: вы можете выиграть, а можете и нет. Призы отличные: футболка, кепка или фирменная кружка!", pron: "خاتيتي سيغرات ف لوتيريو؟ أدين بيليه كوستيت تري دولارز، دفا بيليه — فايف دولارز. في سامي فيبيرايتي ليوبوي سفابودني نومير. إيتو إيغرا نا أوداتشو: في موجيتي فييغرات، أ موجيتي إي نت. بريزي أتليتشنيي: فوتبولكا، كيبكا إيلي فيرمينايا كروشكا!" },
+            pol: { title: "🇵🇱 Polski Pitch", text: "Chcesz zagrać в Tombolę? Jeden bilet kosztuje 3$, a dwa bilety 5$. Wybierasz dowolny wolny numer. To gra losowa: możesz wygrać lub nie. Nagrody są super: koszulka, czapka lub kubek hotelowy!", pron: "تشيسز زاغراتش ف تومبولي؟ ييدن بيليه كوستويه تري دولارز، آ دفا بيليه فايف دولارز. فيبيراش دوفولني فولني نومير. تو غرا لوسوفا: موجيش فيغراتش لوب ني. ناغرودي سون سوبر: كوشولكا، تشابكا لوب كوبيك هوتيلوفي!" },
+            cz: { title: "🇨🇿 Čeština Pitch", text: "Chcete si zahrát Tombolu? Jeden lístek stojí 3$, dva lístky 5$. Můžete si vybrat jakékoli volné číslo. Je to hra o štěstí: můžete vyhrát nebo ne. Ceny jsou skvělé: tričko, kšiltovka nebo hrnek!", pron: "ختسيتيه سي زاهرات تومبولو؟ ييدن لييستيك ستويي تري دولارز، دفا لييستكي فايف دولارز. موجيتيه سي فيبرات ياكيكولي فولنيه تشيسلو. يي تو هرا أو شتيستيه: موجيتيه فيهرات نيبو ني. تسيني سون سبريلي: تريتشكو، كشيلتوفكا نيبو هرنيك!" },
+            svk: { title: "🇸🇰 Slovenčina Pitch", text: "Chcete si zahrať Tombolu? Jeden lístok stojí 3$, dva lístky 5$. Môžete si vybrať akékoľvek voľné číslo. Je to hra o šťastí: môžete vyhrať alebo nie. Ceny sú super: tričko, šiltovka alebo hrnček!", pron: "ختسيتيه سي زاهرات تومبولو؟ ييدن لييستوك ستويي تري دولارز، دفا لييستكي فايف دولارز. موجيتيه سي فيبرات ياكيكولي فولنيه تشيسلو. يي تو هرا أو شتيستيه: موجيتيه فيهرات نيبو ني. تسيني سون سوبر: تريتشكو، شيلتوفكا نيبو هرنتشيك!" },
+            ukr: { title: "🇺🇦 Українська Pitch", text: "Хочете зіграти в Томболу? Один квиток коштує 3$, два квитки — 5$. Ви самі обираєте будь-який вільний номер. Це гра на удачу: ви можете виграти або ні. Призи чудові: футболка, кепка або чашка!", pron: "خوتشيتيه زيغراتي ف تومبولو؟ أدين كفيتوك كوشتويه تري دولارز، دفا كفيتكي — فايف دولارز. في самі اوبيرايتيه بودي-ياكي فيلني نومير. تسي غرا نا اوداتشو: في موجيتيه فيغراتي أبو ني. بريزي تشودوفي: فوتبولكا، كيبكا أبو تشاشكا!" }
+        };
+
+        // 3. Complete Days of the Week Database (Organized, full 9-languages + Arabic Pronunciation)
+        const daysWeekDatabase = {
+            saturday: {
+                ar: "السبت",
+                eng: { txt: "Saturday", pron: "ساترداي" },
+                ita: { txt: "Sabato", pron: "ساباتو" },
+                fra: { txt: "Samedi", pron: "سامودي" },
+                ger: { txt: "Samstag", pron: "زامستاج" },
+                rus: { txt: "Суббота", pron: "سوبوتا" },
+                pol: { txt: "Sobota", pron: "سوبوتا" },
+                cz: { txt: "Sobota", pron: "سوبوتا" },
+                svk: { txt: "Sobota", pron: "سوبوتا" },
+                ukr: { txt: "Субота", pron: "سوبوتا" }
+            },
+            sunday: {
+                ar: "الأحد",
+                eng: { txt: "Sunday", pron: "سانداي" },
+                ita: { txt: "Domenica", pron: "دومينيكا" },
+                fra: { txt: "Dimanche", pron: "ديمانش" },
+                ger: { txt: "Sonntag", pron: "زونتاج" },
+                rus: { txt: "Воскресенье", pron: "فاسكريسينيه" },
+                pol: { txt: "Niedziela", pron: "نيجيلا" },
+                cz: { txt: "Neděle", pron: "نيديليه" },
+                svk: { txt: "Nedeľa", pron: "نيديليا" },
+                ukr: { txt: "Неділя", pron: "نيديليا" }
+            },
+            monday: {
+                ar: "الاثنين",
+                eng: { txt: "Monday", pron: "مانداي" },
+                ita: { txt: "Lunedì", pron: "لونيدي" },
+                fra: { txt: "Lundi", pron: "لاندي" },
+                ger: { txt: "Montag", pron: "مونتاج" },
+                rus: { txt: "Понедельник", pron: "بانيديلنيك" },
+                pol: { txt: "Poniedziałek", pron: "بونيدجاوك" },
+                cz: { txt: "Pondělí", pron: "بونديليه" },
+                svk: { txt: "Pondelok", pron: "بونديلوك" },
+                ukr: { txt: "Понеділок", pron: "بونيديلوك" }
+            },
+            tuesday: {
+                ar: "الثلاثاء",
+                eng: { txt: "Tuesday", pron: "تيوزداي" },
+                ita: { txt: "Martedì", pron: "مارتيدي" },
+                fra: { txt: "Mardi", pron: "ماردي" },
+                ger: { txt: "Dienstag", pron: "دينستاج" },
+                rus: { txt: "Вторник", pron: "فتورنيك" },
+                pol: { txt: "Wtorek", pron: "فتورِك" },
+                cz: { txt: "Úterý", pron: "أوتيريه" },
+                svk: { txt: "Utorok", pron: "أوتوروك" },
+                ukr: { txt: "Вівторок", pron: "فيفطوروك" }
+            },
+            wednesday: {
+                ar: "الأربعاء",
+                eng: { txt: "Wednesday", pron: "وينزداي" },
+                ita: { txt: "Mercoledì", pron: "ميركوليدي" },
+                fra: { txt: "Mercredi", pron: "ميركرودي" },
+                ger: { txt: "Mittwoch", pron: "متفوخ" },
+                rus: { txt: "Среда", pron: "سريدا" },
+                pol: { txt: "Środa", pron: "شرودا" },
+                cz: { txt: "Středa", pron: "سترشيدا" },
+                svk: { txt: "Streda", pron: "ستريدا" },
+                ukr: { txt: "Середа", pron: "سريدا" }
+            },
+            thursday: {
+                ar: "الخميس",
+                eng: { txt: "Thursday", pron: "ثيرزداي" },
+                ita: { txt: "Giovedì", pron: "جوفيدي" },
+                fra: { txt: "Jeudi", pron: "جودي" },
+                ger: { txt: "Donnerstag", pron: "دونرستاج" },
+                rus: { txt: "Четверг", pron: "تشيتفيرغ" },
+                pol: { txt: "Czwartek", pron: "تشفارتك" },
+                cz: { txt: "Čtvrtek", pron: "تشتفرتك" },
+                svk: { txt: "Štvrtok", pron: "شتفرتوك" },
+                ukr: { txt: "Четвер", pron: "تشيتفير" }
+            },
+            friday: {
+                ar: "الجمعة",
+                eng: { txt: "Friday", pron: "فرايداي" },
+                ita: { txt: "Venerdì", pron: "فينيردي" },
+                fra: { txt: "Vendredi", pron: "فاندرودي" },
+                ger: { txt: "Freitag", pron: "فرايتاج" },
+                rus: { txt: "Пятница", pron: "بياتنيتسا" },
+                pol: { txt: "Piątek", pron: "بيونتك" },
+                cz: { txt: "Pátek", pron: "باتك" },
+                svk: { txt: "Piatok", pron: "بياتوك" },
+                ukr: { txt: "П'ятниця", pron: "بياتنيتسا" }
+            }
+        };
+
+        // 4. Intro Questions Database (All 9 languages + exact Arabic phonetic pronunciation)
+        const introQuestionsData = {
+            from: {
+                ar: "منين؟ (البلد والمنشأ)",
+                eng: { txt: "Where are you from?", pron: "وير آر يو فروم؟" },
+                ita: { txt: "Di dove sei?", pron: "دي دوفي ساي؟" },
+                fra: { txt: "D'où venez-vous?", pron: "دو فيني فو؟" },
+                ger: { txt: "Woher kommen Sie?", pron: "فوهر كومت زي؟" },
+                rus: { txt: "Откуда вы?", pron: "أتكودا في؟" },
+                pol: { txt: "Skąd jesteś?", pron: "سكوند يستيش؟" },
+                cz: { txt: "Odkud jsi?", pron: "أوتكود يسي؟" },
+                svk: { txt: "Odkiaľ si?", pron: "أوتكياو يسي؟" },
+                ukr: { txt: "Звідки ви?", pron: "زفيدكي في؟" }
+            },
+            arrive: {
+                ar: "وصلت إمتى؟ (موعد الوصول)",
+                eng: { txt: "When did you arrive?", pron: "وين ديد يو أرايف؟" },
+                ita: { txt: "Quando sei arrivato?", pron: "كواندو سي أريفاتو؟" },
+                fra: { txt: "Quand êtes-vous arrivé?", pron: "كان تيت فو زاريفيه؟" },
+                ger: { txt: "Wann sind Sie angekommen?", pron: "فان زند زي آنجيكومن؟" },
+                rus: { txt: "Когда вы приехали?", pron: "كاغدا في برييخالي؟" },
+                pol: { txt: "Kiedy przyjechałeś?", pron: "كييدي بجييخاويش؟" },
+                cz: { txt: "Kdy jsi dorazil?", pron: "كدي يسي دورازيل؟" },
+                svk: { txt: "Kedy si dorazil?", pron: "كيدي يسي دورازيل؟" },
+                ukr: { txt: "Коли ви приїхали?", pron: "كولي في برييخالي؟" }
+            },
+            leaving: {
+                ar: "هتمشي إمتى؟ (موعد المغادرة)",
+                eng: { txt: "When are you leaving?", pron: "وين آر يو ليفينج؟" },
+                ita: { txt: "Quando parti?", pron: "كواندو بارتي؟" },
+                fra: { txt: "Quand partez-vous?", pron: "كان بارتيه فو؟" },
+                ger: { txt: "Wann reisen Sie ab?", pron: "فان رايزن زي أب؟" },
+                rus: { txt: "Когда вы уезжаете?", pron: "كاغدا في اوييزجاييتي؟" },
+                pol: { txt: "Kiedy wyjeżdżasz?", pron: "كييدي فييزجاش؟" },
+                cz: { txt: "Kdy odjíždíš?", pron: "كدي أودييزدش؟" },
+                svk: { txt: "Kedy odchádzaš?", pron: "كيدي أودخادزاش؟" },
+                ukr: { txt: "Коли ви поїдете?", pron: "كولي في بوييديتيه؟" }
+            },
+            stay: {
+                ar: "قاعد كام يوم؟ (مدة الإقامة)",
+                eng: { txt: "How many days are you staying?", pron: "هاو ماني دايز آر يو ستايينج؟" },
+                ita: { txt: "Quanti giorni rimani?", pron: "كوانتي جورني ريماني؟" },
+                fra: { txt: "Combien de jours restez-vous?", pron: "كومبيان دو جور ريستيه فو؟" },
+                ger: { txt: "Wie viele Tage bleiben Sie?", pron: "في فيله تاغه بلايبن زي؟" },
+                rus: { txt: "На сколько дней вы приехали?", pron: "نا سكولكو دني برييخالي؟" },
+                pol: { txt: "Na ile dni przyjechałeś?", pron: "نا إيله دني بجييخاويش؟" },
+                cz: { txt: "Na kolik dní zůstáváš?", pron: "نا كوليك دني زوستافاش؟" },
+                svk: { txt: "Na koľko dní zostávaš?", pron: "نا كولكو دني زوستافاش؟" },
+                ukr: { txt: "На скільки днів ви залишаєтеся?", pron: "نا سكيلكي دنيف في زاليشاييتيسيا؟" }
+            },
+            egyptFirst: {
+                ar: "أول مرة في مصر؟",
+                eng: { txt: "Is this your first time in Egypt?", pron: "إز ذيس يور فيرست تايم إن إيجيبت؟" },
+                ita: { txt: "È la prima volta in Egitto?", pron: "إي لا بريما فولتا إن إيجيتو؟" },
+                fra: { txt: "C'est votre première fois en Égypte?", pron: "سيه فوتر بريميير فوا زان إيجيبت؟" },
+                ger: { txt: "Sind Sie zum ersten Mal in Ägypten?", pron: "زند زي تسوم ايرستن مال إن إيجيبتن؟" },
+                rus: { txt: "Вы первый раз в Египте?", pron: "في بيرفيي راز ف يغيبتيه؟" },
+                pol: { txt: "Czy jesteś pierwszy raz w Egipcie?", pron: "تشي يستيش بيرفشي راز ف يغيبتشيه؟" },
+                cz: { txt: "Jsi poprvé v Egyptě?", pron: "يسي بوبرفيه ف إيجيبتيه؟" },
+                svk: { txt: "Si prvýkrát v Egypte?", pron: "سي برفكرايت ف إيجيبتيه؟" },
+                ukr: { txt: "Ви вперше в Єгипті?", pron: "في فبيرشيه ف يغيبتيه؟" }
+            },
+            hotelFeedback: {
+                ar: "الفندق عاجبك؟",
+                eng: { txt: "Do you like the hotel?", pron: "دو يو لايك ذا هوتيل؟" },
+                ita: { txt: "Ti piace l'hotel?", pron: "تي بياتشه لوتيل؟" },
+                fra: { txt: "Aimez-vous l'hôtel?", pron: "إيميه فو لوتيل؟" },
+                ger: { txt: "Gefällt Ihnen das Hotel?", pron: "جيفيلت إينن داس هوتيل؟" },
+                rus: { txt: "Вам нравится отель?", pron: "فام نرافيتسا أوتيل؟" },
+                pol: { txt: "Czy podoba ci się hotel?", pron: "تشي بودوبا تشي شيه هوتيل؟" },
+                cz: { txt: "Líbí se ti hotel?", pron: "ليبي سي تي هوتيل؟" },
+                svk: { txt: "Páči sa ti hotel?", pron: "باتشي سا تي هوتيل؟" },
+                ukr: { txt: "Вам подобається готель?", pron: "فام بودوباييتسيا غوتيل؟" }
+            },
+            stayFeedback: {
+                ar: "الإقامة عاملة إيه؟",
+                eng: { txt: "How is your stay so far?", pron: "هاو إز يور ستاي سو فار؟" },
+                ita: { txt: "Come va la vacanza?", pron: "كومي فا لا فاكانتسا؟" },
+                fra: { txt: "Comment se passent vos vacances?", pron: "كومان سو باس فو فاكانس؟" },
+                ger: { txt: "Wie ist Ihr Aufenthalt bisher?", pron: "في إست إير أوفينت هالت بيشير؟" },
+                rus: { txt: "Как вам ваш отдых?", pron: "كاك فام فاش أوتديخ؟" },
+                pol: { txt: "Jak mija twój pobyt?", pron: "ياك ميا تفوي بوبيت؟" },
+                cz: { txt: "Jak se ti líbí pobyt?", pron: "ياك سي تي ليبي بوبيت؟" },
+                svk: { txt: "Ako sa ti páči pobyt?", pron: "أكو سا تي باتشي بوبيت؟" },
+                ukr: { txt: "Як вам ваш відпочинок?", pron: "ياك فام فاش فيدبوتشينوك؟" }
+            }
+        };
+
+        // 5. Complete Comprehensive Dictionary (Dynamic translations and Arabic pronunciation for all 9 languages!)
+        const dictionaryDatabase = [
+            {
+                ar: "إطالات",
+                languages: {
+                    eng: { txt: "Stretching", pron: "ستريتشينج" },
+                    ita: { txt: "Stretching", pron: "ستريتشينج" },
+                    fra: { txt: "Stretching", pron: "ستريتشينج" },
+                    ger: { txt: "Stretching", pron: "شتريتشينج" },
+                    rus: { txt: "Растяжка", pron: "راستياجكا" },
+                    pol: { txt: "Stretching", pron: "ستريتشينج" },
+                    cz: { txt: "Stretching", pron: "ستريتشينج" },
+                    svk: { txt: "Stretching", pron: "ستريتشينج" },
+                    ukr: { txt: "Розтяжка", pron: "روزتياجكا" }
+                }
+            },
+            {
+                ar: "رمي السهام",
+                languages: {
+                    eng: { txt: "Darts", pron: "دارتس" },
+                    ita: { txt: "Freccette", pron: "فريتشِّتِّه" },
+                    fra: { txt: "Fléchettes", pron: "فليشيت" },
+                    ger: { txt: "Darts", pron: "دارتس" },
+                    rus: { txt: "Дартс", pron: "دايرتس" },
+                    pol: { txt: "Rzutki", pron: "جوتكي" },
+                    cz: { txt: "Šipky", pron: "شيبكي" },
+                    svk: { txt: "Šípky", pron: "شيبكي" },
+                    ukr: { txt: "Дартс", pron: "دايرتس" }
+                }
+            },
+            {
+                ar: "كرة طائرة شاطئية",
+                languages: {
+                    eng: { txt: "Beach Volleyball", pron: "بيتش فوليبال" },
+                    ita: { txt: "Beach Volley", pron: "بيتش فولي" },
+                    fra: { txt: "Beach Volley", pron: "بيتش فولي" },
+                    ger: { txt: "Beachvolleyball", pron: "بيتش فوليبال" },
+                    rus: { txt: "Пляжный волейбол", pron: "بلياجني فوليبول" },
+                    pol: { txt: "Siatkówka plażowa", pron: "سياتكوفكا بلاجوفا" },
+                    cz: { txt: "Beach volejbal", pron: "بيتش فوليبال" },
+                    svk: { txt: "Beach volejbal", pron: "بيتش فوليبال" },
+                    ukr: { txt: "Пляжний волейбол", pron: "بلياجني فوليبول" }
+                }
+            },
+            {
+                ar: "بوتشا",
+                languages: {
+                    eng: { txt: "Boccia", pron: "بوتشا" },
+                    ita: { txt: "Boccia", pron: "بوتشا" },
+                    fra: { txt: "Boccia", pron: "بوتشا" },
+                    ger: { txt: "Boccia", pron: "بوتشا" },
+                    rus: { txt: "Бочче", pron: "بوتشيه" },
+                    pol: { txt: "Boccia", pron: "بوتشا" },
+                    cz: { txt: "Boccia", pron: "بوتشا" },
+                    svk: { txt: "Boccia", pron: "بوتشا" },
+                    ukr: { txt: "Бочче", pron: "بوتشيه" }
+                }
+            },
+            {
+                ar: "أكوا جيم",
+                languages: {
+                    eng: { txt: "Aqua Gym", pron: "أكوا جيم" },
+                    ita: { txt: "Acqua Gym", pron: "أكوا جيم" },
+                    fra: { txt: "Aquagym", pron: "أكواجيم" },
+                    ger: { txt: "Wassergymnastik", pron: "فاسر غيمناستيك" },
+                    rus: { txt: "Аквааэробика", pron: "اكوا ايروبيكا" },
+                    pol: { txt: "Aqua aerobik", pron: "أكوا ايروبيك" },
+                    cz: { txt: "Vodní gymnastika", pron: "فودني غيمناستيكا" },
+                    svk: { txt: "Vodná gymnastika", pron: "فودنا غيمناستيكا" },
+                    ukr: { txt: "Аквааеробіка", pron: "اكوا ايروبيكا" }
+                }
+            },
+            {
+                ar: "يوجا",
+                languages: {
+                    eng: { txt: "Yoga", pron: "يوجا" },
+                    ita: { txt: "Yoga", pron: "يوجا" },
+                    fra: { txt: "Yoga", pron: "يوجا" },
+                    ger: { txt: "Yoga", pron: "يوجا" },
+                    rus: { txt: "Йога", pron: "يوجا" },
+                    pol: { txt: "Joga", pron: "يوجا" },
+                    cz: { txt: "Jóga", pron: "يوجا" },
+                    svk: { txt: "Jóga", pron: "يوجا" },
+                    ukr: { txt: "Йога", pron: "يوجا" }
+                }
+            },
+            {
+                ar: "اليوم",
+                languages: {
+                    eng: { txt: "Today", pron: "توداي" },
+                    ita: { txt: "Oggi", pron: "أوجّي" },
+                    fra: { txt: "Aujourd'hui", pron: "أوجوردوي" },
+                    ger: { txt: "Heute", pron: "هويته" },
+                    rus: { txt: "Сегодня", pron: "سيفودنيا" },
+                    pol: { txt: "Dzisiaj", pron: "دجيشاي" },
+                    cz: { txt: "Dnes", pron: "دنيس" },
+                    svk: { txt: "Dnes", pron: "دنيس" },
+                    ukr: { txt: "Сьогодні", pron: "سيوهودني" }
+                }
+            },
+            {
+                ar: "غداً",
+                languages: {
+                    eng: { txt: "Tomorrow", pron: "تومورو" },
+                    ita: { txt: "Domani", pron: "دوماني" },
+                    fra: { txt: "Demain", pron: "دمان" },
+                    ger: { txt: "Morgen", pron: "مورجن" },
+                    rus: { txt: "Завтра", pron: "زافترا" },
+                    pol: { txt: "Jutro", pron: "يوترو" },
+                    cz: { txt: "Zítra", pron: "زيترا" },
+                    svk: { txt: "Zajtra", pron: "زايترا" },
+                    ukr: { txt: "Завтра", pron: "زافترا" }
+                }
+            },
+            {
+                ar: "الساعة 9",
+                languages: {
+                    eng: { txt: "At 9 o'clock", pron: "آت ناين أوكلوك" },
+                    ita: { txt: "Alle nove", pron: "آلِّه نوفي" },
+                    fra: { txt: "À neuf heures", pron: "آ نوفيير" },
+                    ger: { txt: "Um neun Uhr", pron: "أوم نوين أور" },
+                    rus: { txt: "В девять часов", pron: "ف ديفيات تشاسوف" },
+                    pol: { txt: "O dziewiątej", pron: "أو جيفيونتي" },
+                    cz: { txt: "V devět hodin", pron: "ف ديفيت هودين" },
+                    svk: { txt: "O deviatej", pron: "أو ديفياتيي" },
+                    ukr: { txt: "О дев'ятій годині", pron: "أو ديفياتيي هوديني" }
+                }
+            },
+            {
+                ar: "تومبولا (بينجو)",
+                languages: {
+                    eng: { txt: "Tombola", pron: "تومبولا" },
+                    ita: { txt: "Tombola", pron: "تومبولا" },
+                    fra: { txt: "Tombola", pron: "تومبولا" },
+                    ger: { txt: "Tombola", pron: "تومبولا" },
+                    rus: { txt: "Томбола", pron: "تومبولا" },
+                    pol: { txt: "Tombola", pron: "تومبولا" },
+                    cz: { txt: "Tombola", pron: "تومبولا" },
+                    svk: { txt: "Tombola", pron: "تومبولا" },
+                    ukr: { txt: "Томбола", pron: "تومبولا" }
+                }
+            },
+            {
+                ar: "ديسكو",
+                languages: {
+                    eng: { txt: "Disco", pron: "ديسكو" },
+                    ita: { txt: "Discoteca", pron: "ديسكوتيكا" },
+                    fra: { txt: "Discothèque", pron: "ديسكوتيك" },
+                    ger: { txt: "Disko", pron: "ديسكو" },
+                    rus: { txt: "Дискотека", pron: "ديسكاتيكا" },
+                    pol: { txt: "Dyskoteka", pron: "ديسكوتيكا" },
+                    cz: { txt: "Diskotéka", pron: "ديسكوتيكا" },
+                    svk: { txt: "Diskotéka", pron: "ديسكوتيكا" },
+                    ukr: { txt: "Дискотека", pron: "ديسكاتيكا" }
+                }
+            }
+        ];
+
+        // 6. Complete 50 Phrases Database with Text + exact Arabic Pronunciation for all 9 languages
+        const phrasesData = [
+            // Welcome Section
+            { id: 1, cat: "welcome", ar: "أهلاً، كيف حالك اليوم؟", languages: {
+                eng: { txt: "Hello, how are you today?", pron: "هِلو، هاو آر يو توداي؟" },
+                ita: { txt: "Ciao, come stai oggi?", pron: "تشاو، كومي ستاي أوجي؟" },
+                fra: { txt: "Bonjour, comment ça va aujourd'hui?", pron: "بونجور، كومان سا فا أوجوردوي؟" },
+                ger: { txt: "Hallo, wie geht es Ihnen heute?", pron: "هالو، في جيت إس إينن هويته؟" },
+                rus: { txt: "Привет, как дела сегодня?", pron: "بريفيت، كاك ديلا سيفودنيا؟" },
+                pol: { txt: "Cześć, jak się masz dzisiaj?", pron: "تشيشت، ياك شي ماش دجيشاي؟" },
+                cz: { txt: "Ahoj, jak se máš dnes?", pron: "أهوي، ياك سي ماش دنيس؟" },
+                svk: { txt: "Ahoj, ako sa máš dnes?", pron: "أهوي، أكو سا ماش دنيس؟" },
+                ukr: { txt: "Привіт, як справи сьогодні?", pron: "بريفيت، ياك سبرافي سيوهودني؟" }
+            }},
+            { id: 2, cat: "welcome", ar: "مرحبًا بك في الفندق!", languages: {
+                eng: { txt: "Welcome to the hotel!", pron: "ويلكم تو ذا هوتيل!" },
+                ita: { txt: "Benvenuto in hotel!", pron: "بينفينوتو إن أوتيل!" },
+                fra: { txt: "Bienvenue à l'hôtel!", pron: "بيانفينو آ لوتيل!" },
+                ger: { txt: "Willkommen im Hotel!", pron: "فيلكومن إم هوتيل!" },
+                rus: { txt: "Добро пожаловать в отель!", pron: "دابرو باجالافات ف أوتيل!" },
+                pol: { txt: "Witamy w hotelu!", pron: "فيتامي ف هوتيلو!" },
+                cz: { txt: "Vítejte v hotelu!", pron: "فيتيتيه ف هوتيلو!" },
+                svk: { txt: "Vitajte v hoteli!", pron: "فيتايتيه ف هوتيلي!" },
+                ukr: { txt: "Ласкаво просимо до готелю!", pron: "لا سكافو بروسيمو دو غوتيليو!" }
+            }},
+            { id: 3, cat: "welcome", ar: "تشرفنا بلقائك جداً.", languages: {
+                eng: { txt: "Nice to meet you.", pron: "نايس تو ميت يو." },
+                ita: { txt: "Piacere di conoscerti.", pron: "بياتشيري دي كونوشيرتي." },
+                fra: { txt: "Enchanté de vous rencontrer.", pron: "أونشانتيه دو فو رانكونتريه." },
+                ger: { txt: "Freut mich, Sie kennenzulernen.", pron: "فرويت ميش، زي كينين-ليرنين!" },
+                rus: { txt: "Приятно познакомиться.", pron: "برياتنو بازناكوميتسا." },
+                pol: { txt: "Miło cię poznać.", pron: "ميوو تشيه بوزناتش." },
+                cz: { txt: "Rád tě poznávám.", pron: "راد تيه بوزنافام." },
+                svk: { txt: "Rád ťa poznávam.", pron: "راد تيا بوزنافام." },
+                ukr: { txt: "Приємно познайомитися.", pron: "برييمنو بوزنايوميتيسيا." }
+            }},
+            { id: 4, cat: "welcome", ar: "أتمنى لك يوماً سعيداً.", languages: {
+                eng: { txt: "Have a nice day.", pron: "هاف أ نايس داي." },
+                ita: { txt: "Buona giornata.", pron: "بونا جورناطا." },
+                fra: { txt: "Bonne journée.", pron: "بون جورنيه." },
+                ger: { txt: "Schönen Tag noch.", pron: "شونين تاغ نوخ." },
+                rus: { txt: "Хорошего дня.", pron: "خاروشيفو دنيا." },
+                pol: { txt: "Miłego dnia.", pron: "ميوِغو دنيا." },
+                cz: { txt: "Hezký den.", pron: "هيزكي دين." },
+                svk: { txt: "Pekný deň.", pron: "بِكني دين." },
+                ukr: { txt: "Гарного дня.", pron: "هارنوهو دنيا." }
+            }},
+            { id: 5, cat: "welcome", ar: "سهرة سعيدة الليلة.", languages: {
+                eng: { txt: "Have a nice evening.", pron: "هاف أ نايس إيفنينج." },
+                ita: { txt: "Buona serata.", pron: "بونا سيراتا." },
+                fra: { txt: "Bonne soirée.", pron: "بون سواريه." },
+                ger: { txt: "Schönen Abend.", pron: "شونين آبند." },
+                rus: { txt: "Хорошего вечера.", pron: "خاروشيفو فيتشيرا." },
+                pol: { txt: "Miłego wieczoru.", pron: "ميوِغو فيتشورو." },
+                cz: { txt: "Hezký večer.", pron: "هيزكي فيتشر." },
+                svk: { txt: "Pekný večer.", pron: "بِكني فيتشر." },
+                ukr: { txt: "Гарного вечора.", pron: "هارنوهو فيتشورا." }
+            }},
+            
+            // Hotel Feedbacks Section
+            { id: 21, cat: "hotel", ar: "الفندق عاجبك إيه رأيك؟", languages: {
+                eng: { txt: "Do you like the hotel?", pron: "دو يو لايك ذا هوتيل؟" },
+                ita: { txt: "Ti piace l'hotel?", pron: "تي بياتشه لوتيل؟" },
+                fra: { txt: "Aimez-vous l'hôtel?", pron: "إيميه فو لوتيل؟" },
+                ger: { txt: "Gefällt Ihnen das Hotel?", pron: "جيفيلت إينن داس هوتيل؟" },
+                rus: { txt: "Вам нравится отель?", pron: "فام نرافيتسا أوتيل؟" },
+                pol: { txt: "Czy podoba ci się hotel?", pron: "تشي بودوبا تشي شيه هوتيل؟" },
+                cz: { txt: "Líbí se ti hotel?", pron: "ليبي سي تي هوتيل؟" },
+                svk: { txt: "Páči sa ti hotel?", pron: "باتشي سا تي هوتيل?" },
+                ukr: { txt: "Вам подобається готель?", pron: "فام بودوباييتسيا غوتيل؟" }
+            }},
+            { id: 22, cat: "hotel", ar: "الأكل في المطعم عامل إيه؟", languages: {
+                eng: { txt: "How is the food?", pron: "هاو إز ذا فود؟" },
+                ita: { txt: "Com'è il cibo?", pron: "كومي إيل تشيبو؟" },
+                fra: { txt: "Comment est la nourriture?", pron: "كومان سيه لا نورتير؟" },
+                ger: { txt: "Wie ist das Essen?", pron: "في إست داس إيسن؟" },
+                rus: { txt: "Как вам еда?", pron: "كاك فام ييدا؟" },
+                pol: { txt: "Jak jedzenie?", pron: "ياك ييدزيني؟" },
+                cz: { txt: "Jaké je jídlo?", pron: "ياكيه ييه ييدلو؟" },
+                svk: { txt: "Aké je jedlo?", pron: "أكيه ييه ييدلو؟" },
+                ukr: { txt: "Як вам їжа?", pron: "ياك فام ييجا؟" }
+            }},
+            { id: 23, cat: "hotel", ar: "كل حاجة تمام وجميلة؟", languages: {
+                eng: { txt: "Is everything okay?", pron: "إز إفريثينج أوكي؟" },
+                ita: { txt: "Tutto bene?", pron: "توتو بيني؟" },
+                fra: { txt: "Tout va bien?", pron: "تو فا بيان؟" },
+                ger: { txt: "Alles gut?", pron: "ألس غوت؟" },
+                rus: { txt: "Все хорошо?", pron: "فسيو خاراشو؟" },
+                pol: { txt: "Wszystko w porządku?", pron: "فشيستكو ف بوجادكو؟" },
+                cz: { txt: "Všechno v pořádku?", pron: "فشيخنو ف بوريادكو؟" },
+                svk: { txt: "Všetko v poriadku?", pron: "فشيتكو ف بوريادكو؟" },
+                ukr: { txt: "Все в порядку?", pron: "فسيو ف بوريادكو؟" }
+            }},
+            { id: 24, cat: "hotel", ar: "هل بتواجه أي مشكلة في الخدمة؟", languages: {
+                eng: { txt: "Do you have any problems?", pron: "دو يو هاف إني بروبلمز؟" },
+                ita: { txt: "Hai qualche problema?", pron: "آي كوالكي بروبليما؟" },
+                fra: { txt: "Avez-vous des problèmes?", pron: "افيك فو دي بروبليم؟" },
+                ger: { txt: "Haben Sie Probleme?", pron: "هابن زي بروبليمي؟" },
+                rus: { txt: "Есть ли у вас проблемы?", pron: "يست لي أو فاس بروبليمي؟" },
+                pol: { txt: "Czy masz jakieś problemy?", pron: "تشي ماش ياكيش بروبليمي؟" },
+                cz: { txt: "Máš nějaké problémy?", pron: "ماش نياكيه بروبليمي؟" },
+                svk: { txt: "Máš nejaké problémy?", pron: "ماش نياكيه بروبليمي؟" },
+                ukr: { txt: "Чи є якісь проблеми?", pron: "تشي يي ياكيش بروبليمي؟" }
+            }},
+
+            // Activities Section
+            { id: 37, cat: "activities", ar: "تحب تشارك معانا في الأنشطة؟", languages: {
+                eng: { txt: "Would you like to join us?", pron: "وود يو لايك تو جوين أس؟" },
+                ita: { txt: "Vuoi unirti a noi?", pron: "فووي أونيرتي آ نوي؟" },
+                fra: { txt: "Voulez-vous vous joindre à nous?", pron: "فوليه فو فو جويندر آ نو؟" },
+                ger: { txt: "Möchten Sie mitmachen?", pron: "موشتن زي ميتماخن؟" },
+                rus: { txt: "Хотите присоединиться?", pron: "خاتيتي بريسويدينيتسا؟" },
+                pol: { txt: "Chcesz do nas dołączyć?", pron: "تشيسز دو ناس دوفونتشيتش؟" },
+                cz: { txt: "Chceš se k nám připojit?", pron: "ختسيس سي ك نان بريبوييت؟" },
+                svk: { txt: "Chceš sa k nám pripojiť?", pron: "ختسيس سا ك نام بريبوييتش؟" },
+                ukr: { txt: "Хочете приєднатися?", pron: "خوتشيتيه برييدناتيسيا؟" }
+            }},
+            { id: 49, cat: "activities", ar: "بعد انتهاء الشو هنروح الديسكو.", languages: {
+                eng: { txt: "After the show we go to the disco.", pron: "آفتر ذا شو وي جو تو ذا ديسكو." },
+                ita: { txt: "Dopo lo spettacolo andiamo in discoteca.", pron: "دوبو لو سبيتاكولو أنديامو إن ديسكوتيكا." },
+                fra: { txt: "Après le spectacle nous allons en discothèque.", pron: "أبريه لو سبيكتكل نو زالون اون ديسكوتيك." },
+                ger: { txt: "Nach der Show gehen wir in die Disko.", pron: "ناخ دير شو غيهن فير إن دي ديسكو." },
+                rus: { txt: "После шоу мы идем на дискотеку.", pron: "بوسلي شو مي إيدوم نا ديسكاتيكو." },
+                pol: { txt: "Po pokazie idziemy na dyskotekę.", pron: "بو بوكازيه إيدجيمي نا ديسكوتيكيه." },
+                cz: { txt: "Po show jdeme na diskotéku.", pron: "بو شو يديميه نا ديسكوتيكو." },
+                svk: { txt: "Po show ideme na diskotéku.", pron: "بو شو ايديميه نا ديسكوتيكو." },
+                ukr: { txt: "Після шоу ми йдемо на дискотеку.", pron: "بيسلي شو مي ايديمو نا ديسكاتيكو." }
+            }},
+            { id: 50, cat: "activities", ar: "مستنينكم كلكم تشرفونا السهرة الليلة.", languages: {
+                eng: { txt: "We hope to see you tonight.", pron: "وي هوب تو سي يو تونايت." },
+                ita: { txt: "Vi aspettiamo stasera.", pron: "في أسبتيامو ستاسيرا." },
+                fra: { txt: "Nous espérons vous voir ce soir.", pron: "نو زسبيرون فو فوار سو سوار." },
+                ger: { txt: "Wir hoffen, Sie heute Abend zu sehen.", pron: "فير هوفن زي هويته آبند تسو سيهن." },
+                rus: { txt: "Надеемся увидеть вас сегодня вечером.", pron: "نادييمسيا أوفيديت فام سيفودنيا فيتشيروم." },
+                pol: { txt: "Mamy nadzieję zobaczyć cię dziś wieczorem.", pron: "مامي نادييييه زوبادجيتش تشيه جيس فيتشورِم." },
+                cz: { txt: "Doufáme, že tě dnes večer uvidíme.", pron: "دوفاميه جيه تيه دنيس فيتشر أوفيديميه." },
+                svk: { txt: "Dúfame, že ťa dnes večer uvidíme.", pron: "دوفاميه جيه تيا دنيس فيتشر أوفيديميه." },
+                ukr: { txt: "Сподіваємося побачити вас сьогодні ввечері.", pron: "سبوديفاييموسيا بوبادجيتي فام سيوهودني فيتشيروم." }
+            }}
+        ];
+
+        // Active State Initializer
+        function initApp() {
+            renderEssentials();
+            renderTombola();
+            renderPhrases();
+            renderQuestions();
+            renderSports();
+            renderVocabTable('eng');
+            renderDaysTable('eng');
+            updateAllDynamicShows();
+        }
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            for (let i = 1; i <= 8; i++) {
+                const content = document.getElementById('content-' + i);
+                const tab = document.getElementById('tab-' + i);
+                if(content) content.classList.add('hidden');
+                if(tab) tab.className = "bg-white text-slate-600 hover:bg-slate-50 p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border border-slate-100 shadow-sm";
+            }
+            const activeContent = document.getElementById('content-' + tabId);
+            const activeTab = document.getElementById('tab-' + tabId);
+            if(activeContent) activeContent.classList.remove('hidden');
+            if(activeTab) activeTab.className = "active-tab p-2.5 rounded-xl flex flex-col items-center justify-center text-center gap-1 transition font-bold text-[11px] border";
+        }
+
+        // Render Essentials Cards dynamically
+        function renderEssentials() {
+            const container = document.getElementById('essentialsContentContainer');
+            container.innerHTML = '';
+            
+            Object.keys(languagesData).forEach(lang => {
+                const data = languagesData[lang];
+                const card = document.createElement('div');
+                card.id = `e-card-${lang}`;
+                card.className = `essential-lang-card ${lang === currentEssentialLanguage ? 'block' : 'hidden'} bg-white rounded-xl p-4 border border-slate-100 shadow-sm space-y-3`;
+                
+                card.innerHTML = `
+                    <div class="border-b pb-1.5 flex justify-between items-center">
+                        <span class="font-bold text-xs text-slate-900">${data.name}</span>
+                    </div>
+                    
+                    <!-- EXCLUSIVE GREETING -->
+                    <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-3 rounded-lg border border-orange-200 text-xs">
+                        <span class="font-bold text-orange-800 block mb-1">💬 الجملة الافتتاحية وفتح الكلام:</span>
+                        <p class="font-mono text-slate-900" dir="ltr">"${data.opening}"</p>
+                        <p class="text-slate-500 mt-1">النطق: ${data.openingPron}</p>
+                    </div>
+
+                    <!-- Essentials Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-700">
+                        <div class="p-2 bg-slate-50 rounded"><strong>مرحبًا:</strong> ${data.welcome.split(' / ')[0]} <span class="text-slate-400">(${data.welcomePron.split(' / ')[0]})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>صباح الخير:</strong> ${data.morning} <span class="text-slate-400">(${data.morningPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>مساء الخير:</strong> ${data.evening} <span class="text-slate-400">(${data.eveningPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>يوم سعيد:</strong> ${data.niceDay} <span class="text-slate-400">(${data.niceDayPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>بالهنا والشفا:</strong> ${data.enjoy} <span class="text-slate-400">(${data.enjoyPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>كيف حالك؟:</strong> ${data.howAreYou} <span class="text-slate-400">(${data.howAreYouPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded sm:col-span-2"><strong>الرد على كيف حالك؟:</strong> ${data.howAreYouReply} <span class="text-slate-400">(${data.howAreYouReplyPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>شكراً:</strong> ${data.thanks} <span class="text-slate-400">(${data.thanksPron})</span></div>
+                        <div class="p-2 bg-slate-50 rounded"><strong>العفو:</strong> ${data.welcomeBack} <span class="text-slate-400">(${data.welcomeBackPron})</span></div>
+                    </div>
+
+                    <!-- Room/Service Problems Checks -->
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-100 text-xs space-y-2">
+                        <div>
+                            <strong class="text-red-800 block">⚠️ سؤال المشاكل (غرفة، أكل، خدمة):</strong>
+                            <p class="font-mono mt-1 text-slate-900" dir="ltr">"${data.problems}"</p>
+                            <p class="text-slate-500 text-[10px] mt-0.5">النطق: ${data.problemsPron}</p>
+                        </div>
+                        <div class="border-t border-red-200 pt-2">
+                            <strong class="text-red-800 block">🎤 دعوة عرض الليلة الفورية (تتغير تلقائياً):</strong>
+                            <p class="font-mono mt-1 text-slate-900" dir="ltr" id="esc-show-${lang}">""</p>
+                            <p class="text-slate-500 text-[10px] mt-0.5" id="esc-show-${lang}-pron"></p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Switch essential view lang
+        function switchEssentialLang(langCode) {
+            currentEssentialLanguage = langCode;
+            const cards = document.querySelectorAll('.essential-lang-card');
+            cards.forEach(card => card.classList.add('hidden'));
+
+            const activeCard = document.getElementById(`e-card-${langCode}`);
+            if(activeCard) activeCard.classList.remove('hidden');
+
+            const buttons = ['eng', 'ita', 'fra', 'ger', 'rus', 'pol', 'cz', 'svk', 'ukr'];
+            buttons.forEach(btn => {
+                const element = document.getElementById('ebtn-' + btn);
+                if (element) {
+                    element.className = btn === langCode 
+                        ? "active-lang-btn border text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition"
+                        : "border text-slate-600 hover:bg-slate-50 text-xs font-bold py-1.5 px-3 rounded-lg shrink-0 transition";
+                }
+            });
+
+            // Reactively sync vocabulary tables
+            renderVocabTable(langCode);
+        }
+
+        // Render Tombola sales guides
+        function renderTombola() {
+            const container = document.getElementById('tombolaSalesContainer');
+            container.innerHTML = `
+                <div class="border-b pb-2 mb-3">
+                    <h4 class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                        <i data-lucide="ticket" class="text-orange-500"></i> نظام مبيعات التومبولا (Tombola Ticket Sales pitches)
+                    </h4>
+                </div>
+            `;
+            
+            Object.keys(tombolaPitches).forEach(lang => {
+                const item = tombolaPitches[lang];
+                const block = document.createElement('div');
+                block.className = "bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5 text-xs";
+                block.innerHTML = `
+                    <div class="flex justify-between items-center border-b pb-1">
+                        <strong class="text-slate-900 font-bold">${item.title}</strong>
+                        <button onclick="copyToClipboardText('${item.text.replace(/'/g, "\\'")}')" class="text-orange-500 hover:text-orange-700 flex items-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i> نسخ</button>
+                    </div>
+                    <p class="font-mono text-slate-800 leading-relaxed" dir="ltr">"${item.text}"</p>
+                    <p class="text-slate-500 font-semibold">النطق: ${item.pron}</p>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        // Render complete 50 phrases dynamically
+        function renderPhrases() {
+            const container = document.getElementById('phrasesListContainer');
+            container.innerHTML = '';
+
+            phrasesData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl p-3.5 border border-slate-100 shadow-sm space-y-2 phrase-item-card";
+                card.setAttribute('data-category', item.cat);
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-[10px] text-slate-400 border-b pb-1">
+                        <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-bold">جملة رقم ${item.id}</span>
+                        <span class="font-mono uppercase">${currentPhraseLanguage}</span>
+                    </div>
+                    <div class="text-xs space-y-1.5">
+                        <p class="text-slate-500"><strong class="text-slate-800">المعنى بالعربية:</strong> ${item.ar}</p>
+                        <p class="font-semibold text-slate-900 font-mono" dir="ltr" id="phr-text-${item.id}"></p>
+                        <p class="text-orange-600" id="phr-pron-${item.id}"></p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            updatePhraseLangUI();
+        }
+
+        // Change displayed language for phrases
+        function changePhraseLang(lang) {
+            currentPhraseLanguage = lang;
+            const buttons = ['eng', 'ita', 'fra', 'ger', 'rus', 'pol', 'cz', 'svk', 'ukr'];
+            buttons.forEach(btn => {
+                const element = document.getElementById('pbtn-' + btn);
+                if (element) {
+                    element.className = btn === lang 
+                        ? "bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0"
+                        : "bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0";
+                }
+            });
+            updatePhraseLangUI();
+        }
+
+        function updatePhraseLangUI() {
+            phrasesData.forEach(item => {
+                const textEl = document.getElementById(`phr-text-${item.id}`);
+                const pronEl = document.getElementById(`phr-pron-${item.id}`);
+                const data = item.languages[currentPhraseLanguage] || item.languages['eng'];
+                if (textEl) textEl.innerText = `"${data.txt}"`;
+                if (pronEl) pronEl.innerText = `النطق العربي: ${data.pron}`;
+            });
+        }
+
+        // Intro Questions tab lang selector
+        function changeIntroLang(lang) {
+            currentIntroLanguage = lang;
+            const buttons = ['eng', 'ita', 'fra', 'ger', 'rus', 'pol', 'cz', 'svk', 'ukr'];
+            buttons.forEach(btn => {
+                const element = document.getElementById('iqbtn-' + btn);
+                if (element) {
+                    element.className = btn === lang 
+                        ? "bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0"
+                        : "bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0";
+                }
+            });
+            renderQuestions();
+        }
+
+        // Render dynamic introduction questions with Arabic pronunciation
+        function renderQuestions() {
+            const container = document.getElementById('introQuestionsContainer');
+            container.innerHTML = `
+                <div class="border-b pb-2 mb-2">
+                    <h4 class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                        <i data-lucide="help-circle" class="text-orange-500"></i> أسئلة التعارف الشاملة بكافة اللغات والنطق العربي
+                    </h4>
+                </div>
+            `;
+            
+            Object.keys(introQuestionsData).forEach(key => {
+                const item = introQuestionsData[key];
+                const block = document.createElement('div');
+                block.className = "bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-2 text-xs";
+                
+                const data = item[currentIntroLanguage] || item['eng'];
+                block.innerHTML = `
+                    <div class="font-bold text-slate-900 text-xs border-b pb-1 flex justify-between">
+                        <span>سؤال: ${item.ar}</span>
+                        <span class="text-[10px] text-orange-500 font-mono uppercase">${currentIntroLanguage}</span>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="font-mono text-slate-900 text-sm" dir="ltr">"${data.txt}"</p>
+                        <p class="text-orange-600 font-semibold">النطق العربي: ${data.pron}</p>
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        // Render Sports activities in 9 languages
+        function renderSports() {
+            const container = document.getElementById('sportsContainer');
+            container.innerHTML = `
+                <div class="border-b pb-2 mb-2">
+                    <h4 class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                        <i data-lucide="dumbbell" class="text-orange-500"></i> ترويج الأنشطة الرياضية بجميع اللغات الـ 9 مع النطق العربي
+                    </h4>
+                </div>
+            `;
+
+            Object.keys(languagesData).forEach(lang => {
+                const data = languagesData[lang];
+                const block = document.createElement('div');
+                block.className = "bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5 text-xs";
+                
+                let pitchText = "";
+                let pitchPron = "";
+
+                if(lang === 'eng') {
+                    pitchText = "Hello friends! We have great sports activities today: At 10:30 Stretching, 11:00 Darts & Boccia, 11:30 Aqua Gym, 15:30 Volleyball and 16:00 Yoga. Please join us!";
+                    pitchPron = "هِلو فريندز! وي هاف جريت سبورتس أكتيفيتيز توداي: آت تن ثيرتي ستريتشينج، إليفن دارتس أند بوتشا، إليفن ثيرتي أكوا جيم، ثري ثيرتي فوليبال، أند فور أوكلوك يوجا. بليز جوين أس!";
+                } else if (lang === 'ita') {
+                    pitchText = "Ciao amici! Oggi abbiamo grandi attività sportive: alle 10:30 Stretching, alle 11:00 Darts e Boccia, alle 11:30 Acqua Gym, alle 15:30 Beach Volley e alle 16:00 Yoga. Vi aspettiamo!";
+                    pitchPron = "تشاو أميتشي! أوجي أبّيآمو غراندي أتيفتي سبورتيفي: آلِّه دييتشي إه ميتسا ستريتشينج، آلِّه أونديتشي دارتس إيه بوتشا، آلِّه أونديتشي إه ميتسا أكوا جيم، آلِّه كوينديتشي إيه ترينتا بيتش فولي، إيه آلِّه سيديتشي يوجا. في أسبِتّيآمو!";
+                } else if (lang === 'fra') {
+                    pitchText = "Salut les amis! Nous avons d'excellentes activités sportives aujourd'hui: à 10h30 Stretching, à 11h00 Fléchettes et Boccia, à 11h30 Aquagym, à 15h30 Beach-volley et à 16h00 Yoga. Rejoignez-nous!";
+                    pitchPron = "سالو ليزامي! نو زافون ديكسيلانت أكتيفيتيه سبورتيف أوجوردوي: آ ديسير اِ دمي ستريتشينج، آ اونسير فليشيت اِ بوتشا، آ اونسير اِ دمي أكوا جيم، آ كانزير اِ دمي بيتش فوليبال، اِ آ سيزير يوجا. ريجوانيه نو!";
+                } else if (lang === 'ger') {
+                    pitchText = "Hallo Freunde! Wir haben heute tolle Sportaktivitäten: um 10:30 Uhr Stretching, um 11 Uhr Darts und Boccia, um 11:30 Uhr Aqua Gym, um 15:30 Uhr Beach Volleyball und um 16:00 Uhr Yoga. Macht alle mit!";
+                    pitchPron = "هالو فروينديه! فير هابن هويته توله سبورت أكتيفيتيتن: أوم تسين أور درايزيش شتريتشينج، أوم إلف أور دارتس أوند بوتشا، أوم إلف أور درايزيش أكوا جيم، أوم فيرتسن أور درايزيش بيتش فوليبال، أوند أوم زيكتسن أور يوجا. ماخت أله مِت!";
+                } else if (lang === 'rus') {
+                    pitchText = "Привет друзья! Сегодня у нас отличные спортивные мероприятия: в 10:30 Стретчинг, в 11:00 Дартс и Бочче, в 11:30 Аквааэробика, в 15:30 Волейбол и в 16:00 Йога. Присоединяйтесь!";
+                    pitchPron = "بريفيت دروزيا! سيفودنيا أو ناس أتليتشنيي سبورتيفنيي ميروبرياتيا: ف ديسيات تريتسات ستريتشينج، ف أديناتسات دارتس إي بوتشيه، ف أديناتسات تريتسات أكوا ايروبيكا، ف بيتناتسات تريتسات فوليبول، ف شيستناتسات يوجا. بريسويدينيايتيس!";
+                } else if (lang === 'pol') {
+                    pitchText = "Cześć przyjaciele! Mamy dziś świetne zajęcia sportowe: o 10:30 stretching, o 11:00 rzutki i boccia, o 11:30 aqua gym, o 15:30 siatkówka plażowa i o 16:00 joga. Zapraszamy!";
+                    pitchPron = "تشيشت بجيياتشيله! مامي جيس شفييتنه زايينتشا سبورتوفه: أو دجيشونتي تريجيسيونت ستريتشينج، أو ييديناستي دارتي إي بوتشا، أو ييديناستي تريجيسيونت أكوا غيم، أو بيتناستي تريجيسيونت سياتكوفكا بلاجوفا، أو شيشناستي يوجا. زابراشامي!";
+                } else if (lang === 'cz') {
+                    pitchText = "Ahoj přátelé! Dnes máme skvělé sportovní aktivity: v 10:30 stretching, v 11:00 šipky a boccia, v 11:30 aqua gym, v 15:30 plážový volejbal a v 16:00 jóga. Připojte se k nám!";
+                    pitchPron = "أهوي برجاتليه! دنيس مامي سبريلي سبورتوفني اكتيفيتي: ف ديسيت ترجيت ستريتشينج، ف ييديناتسيت شيبكي إي بوتشا، ف ييديناتسيت ترجيت أكوا غيم، ف بيتناست ترجيت بلاجوفي فوليبال، ف شيستناست يوجا. بريبوييت سي ك نام!";
+                } else if (lang === 'svk') {
+                    pitchText = "Ahoj priatelia! Dnes máme skvelé športové aktivity: o 10:30 stretching, o 11:00 šípky a boccia, o 11:30 aqua gym, o 15:30 plážový volejbal a o 16:00 joga. Pripojte sa k nám!";
+                    pitchPron = "أهوي برياتليا! دنيس مامي سبريلي سبورتوفني اكتيفيتي: أو ديسيات تريديست ستريتشينج، أو ييديناست شيبكي إي بوتشا، أو ييديناست تريديست أكوا جيم، أو بيتناست تريديست بلاجوفي فوليبال، أو شيستناست يوجا. بريبوييت سا ك نام!";
+                } else if (lang === 'ukr') {
+                    pitchText = "Привіт друзі! Сьогодні у нас чудові спортивні заходи: о 10:30 стретчинг, об 11:00 дартс та бочче, об 11:30 аквааеробіка, о 15:30 волейбол та о 16:00 йога. Приєднуйтесь!";
+                    pitchPron = "بريفيت دروزي! سيوهودني أو ناس تشودوفي سبورتيفني زاخودي: أو ديسيات تريتسيت ستريتشينج، أو أدينادسيت دارتس تا بوتشيه، أو أدينادسيت تريتسيت أكوا ايروبيكا، أو بيتنادسيت تريتسيت فوليبول، або شيستنادسيت يوجا. برييدنايتيس!";
+                }
+
+                block.innerHTML = `
+                    <div class="font-bold text-slate-900 border-b pb-1 flex justify-between">
+                        <span>⚽ ${data.name}</span>
+                    </div>
+                    <p class="font-mono text-slate-800 leading-relaxed text-[11px]" dir="ltr">"${pitchText}"</p>
+                    <p class="text-orange-600 font-semibold text-[11px]">النطق العربي: ${pitchPron}</p>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        // Render Days of Week lang selector
+        function changeDaysLang(lang) {
+            currentDaysLanguage = lang;
+            const buttons = ['eng', 'ita', 'fra', 'ger', 'rus', 'pol', 'cz', 'svk', 'ukr'];
+            buttons.forEach(btn => {
+                const element = document.getElementById('dbtn-' + btn);
+                if (element) {
+                    element.className = btn === lang 
+                        ? "bg-orange-500 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0"
+                        : "bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold py-1 px-2.5 rounded transition shrink-0";
+                }
+            });
+            renderDaysTable(lang);
+        }
+
+        // Render Days Table with translations & exact pronunciations
+        function renderDaysTable(lang) {
+            const header = document.getElementById('daysTableLangHeader');
+            const dataLangName = languagesData[lang].name.split(' ')[1];
+            header.innerText = `الأيام باللغة (${dataLangName})`;
+
+            const tbody = document.getElementById('daysTableBody');
+            tbody.innerHTML = '';
+
+            Object.keys(daysWeekDatabase).forEach(key => {
+                const item = daysWeekDatabase[key];
+                const data = item[lang] || item['eng'];
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold text-slate-900">${item.ar}</td>
+                    <td class="p-2.5 text-center font-mono font-bold text-orange-600" dir="ltr">${data.txt}</td>
+                    <td class="p-2.5 text-left text-slate-500 font-semibold">النطق: ${data.pron}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render Hotel Dictionary Table dynamically based on Essentials Tab 1 lang selection
+        function renderVocabTable(lang) {
+            const header = document.getElementById('vocabTableLangHeader');
+            const dataLangName = languagesData[lang].name.split(' ')[1];
+            header.innerText = `المصطلح بـ (${dataLangName})`;
+
+            const tbody = document.querySelector('#vocabTable tbody');
+            tbody.innerHTML = '';
+
+            dictionaryDatabase.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50";
+                
+                const data = item.languages[lang] || item.languages['eng'];
+
+                tr.innerHTML = `
+                    <td class="p-2 font-bold text-slate-900">${item.ar}</td>
+                    <td class="p-2 text-center font-mono font-bold text-orange-600" dir="ltr">${data.txt}</td>
+                    <td class="p-2 text-slate-500 font-semibold">النطق: ${data.pron}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Global show state sync across all UI elements
+        function updateAllDynamicShows() {
+            const selector = document.getElementById('globalShowSelector');
+            const showName = selector.value;
+
+            const showsTranslation = {
+                "Fakir Show": {
+                    eng: "Fakir Show", engPron: "فاكير شو",
+                    ita: "il Fakir Show", itaPron: "إيل فاكير شو",
+                    fra: "le Fakir Show", fraPron: "لو فاكير شو",
+                    ger: "die Fakir Show", gerPron: "دي فاكير شو",
+                    rus: "Факир Шоу", rusPron: "فاكير شو",
+                    pol: "Fakir Show", polPron: "فاكير شو",
+                    cz: "Fakir Show", czPron: "فاكير شو",
+                    svk: "Fakir Show", svkPron: "فاكير شو",
+                    ukr: "Факир Шоу", ukrPron: "فاكير شو"
+                },
+                "Fire Show": {
+                    eng: "Fire Show", engPron: "فاير شو",
+                    ita: "il Fire Show", itaPron: "إيل فاير شو",
+                    fra: "le Fire Show", fraPron: "لو فاير شو",
+                    ger: "die Fire Show", gerPron: "دي فاير شو",
+                    rus: "Фаер Шоу", rusPron: "فاير شو",
+                    pol: "Fire Show", polPron: "فاير شو",
+                    cz: "Fire Show", czPron: "فاير شو",
+                    svk: "Fire Show", svkPron: "فاير شو",
+                    ukr: "Фаер Шоу", ukrPron: "فاير شو"
+                },
+                "Music Show": {
+                    eng: "Music Show", engPron: "ميوزيك شو",
+                    ita: "il Music Show", itaPron: "إيل ميوزيك شو",
+                    fra: "le Show de Musique", fraPron: "لو شو دو موزيك",
+                    ger: "die Musik Show", gerPron: "دي موزيك شو",
+                    rus: "Музыкальное Шоу", rusPron: "موزيكالنوي شو",
+                    pol: "Music Show", polPron: "ميوزيك شو",
+                    cz: "Music Show", czPron: "ميوزيك شو",
+                    svk: "Music Show", svkPron: "ميوزيك شو",
+                    ukr: "Музичне Шоу", ukrPron: "موزيتشني شو"
+                },
+                "Karaoke": {
+                    eng: "Karaoke Night", engPron: "كاراوكي نايت",
+                    ita: "il Karaoke", itaPron: "إيل كاراوكي",
+                    fra: "la soirée Karaoké", fraPron: "لا سواريه كاراوكيه",
+                    ger: "die Karaoke Nacht", gerPron: "دي كاراوكي ناخت",
+                    rus: "Караоке Ночь", rusPron: "كاراوكي نوتش",
+                    pol: "Karaoke", polPron: "كاراوكي",
+                    cz: "Karaoke", czPron: "كاراوكي",
+                    svk: "Karaoke", svkPron: "كاراوكي",
+                    ukr: "Караоке", ukrPron: "كاراوكي"
+                },
+                "Mr. Hotel Show": {
+                    eng: "Mr. Hotel Show", engPron: "ميستر هوتيل شو",
+                    ita: "il Mr. Hotel Show", itaPron: "إيل ميستر أوتيل شو",
+                    fra: "le Show Mr. Hotel", fraPron: "لو شو ميستر أوتيل",
+                    ger: "die Mr. Hotel Show", gerPron: "دي ميستر هوتيل شو",
+                    rus: "Мистер Отель Шоу", rusPron: "ميستر أوتيل شو",
+                    pol: "Mr. Hotel Show", polPron: "ميستر هوتيل شو",
+                    cz: "Mr. Hotel Show", czPron: "ميستر هوتيل شو",
+                    svk: "Mr. Hotel Show", svkPron: "ميستر هوتيل شو",
+                    ukr: "Містер Готель Шоу", ukrPron: "ميستر هوتيل شو"
+                },
+                "Oriental Show": {
+                    eng: "Oriental Show", engPron: "أوريانتال شو",
+                    ita: "l'Oriental Show", itaPron: "لوريينتال شو",
+                    fra: "le Show Oriental", fraPron: "لو شو أوريانتال",
+                    ger: "die Orientalische Show", gerPron: "دي أوريانتاليشه شو",
+                    rus: "Восточное Шоу", rusPron: "فاستوتشناي شو",
+                    pol: "Oriental Show", polPron: "أوريانتال شو",
+                    cz: "Oriental Show", czPron: "أوريانتال شو",
+                    svk: "Oriental Show", svkPron: "أوريانتال شو",
+                    ukr: "Східне Шоу", ukrPron: "سخيدني شو"
+                },
+                "Miss Hotel Show": {
+                    eng: "Miss Hotel Show", engPron: "ميس هوتيل شو",
+                    ita: "il Miss Hotel Show", itaPron: "إيل ميس أوتيل شو",
+                    fra: "le Show Miss Hotel", fraPron: "لو شو ميس أوتيل",
+                    ger: "die Miss Hotel Show", gerPron: "دي ميس هوتيل شو",
+                    rus: "Мисс Отель Шоу", rusPron: "ميس أوتيل شو",
+                    pol: "Miss Hotel Show", polPron: "ميس هوتيل شو",
+                    cz: "Miss Hotel Show", czPron: "ميس هوتيل شو",
+                    svk: "Miss Hotel Show", svkPron: "ميس هوتيل شو",
+                    ukr: "Міс Готель Шоу", ukrPron: "ميس هوتيل شو"
+                }
+            };
+
+            const data = showsTranslation[showName] || showsTranslation["Fire Show"];
+
+            // Update Tab 1 Essentials card texts dynamically
+            Object.keys(languagesData).forEach(lang => {
+                const templateText = languagesData[lang].dynamicShowTemplate.replace('[Show]', data[lang]);
+                const templatePron = languagesData[lang].dynamicShowPron.replace('[Show]', data[`${lang}Pron`] || data[lang]);
+
+                const txtEl = document.getElementById(`esc-show-${lang}`);
+                const pronEl = document.getElementById(`esc-show-${lang}-pron`);
+                if(txtEl) txtEl.innerText = templateText;
+                if(pronEl) pronEl.innerText = `النطق: ${templatePron}`;
+            });
+        }
+
+        // Numbers 1 to 50 lookup datasets with phonetic representation
+        const numberDictionary = {
+            1: { en: "One (وان)", it: "Uno (أونو)", fr: "Un (أن)", de: "Eins (آينس)", ru: "Один (أدين)", pol: "Jeden (ييدن)", cz: "Jeden (ييدن)", svk: "Jeden (ييدن)", ukr: "Один (أدين)" },
+            2: { en: "Two (تو)", it: "Due (دوي)", fr: "Deux (دو)", de: "Zwei (تسفاي)", ru: "Два (دفا)", pol: "Dwa (دفا)", cz: "Dva (دفا)", svk: "Dva (دفا)", ukr: "Два (دفا)" },
+            3: { en: "Three (ثري)", it: "Tre (تري)", fr: "Trois (تروا)", de: "Drei (دراي)", ru: "Три (تري)", pol: "Trzy (تْشي)", cz: "Tři (تْشي)", svk: "Tri (تري)", ukr: "Три (تري)" },
+            4: { en: "Four (فور)", it: "Quattro (كواترو)", fr: "Quatre (كاتر)", de: "Vier (فير)", ru: "Четыре (تشيتيري)", pol: "Cztery (تشْتِري)", cz: "Čtyři (تشتِري)", svk: "Štyri (شتِري)", ukr: "Чотири (تشوتيري)" },
+            5: { en: "Five (فايف)", it: "Cinque (تشينكوي)", fr: "Cinq (سانك)", de: "Fünf (فونف)", ru: "Пять (بيат)", pol: "Pięć (بيينتش)", cz: "Pět (بييت)", svk: "Päť (بييت)", ukr: "П'ять (بيат)" },
+            6: { en: "Six (سيكس)", it: "Sei (سي)", fr: "Six (سيس)", de: "Sechs (زِكس)", ru: "Шесть (شيست)", pol: "Sześć (شيشت)", cz: "Šest (شيست)", svk: "Šesť (شيست)", ukr: "Шесть (شيست)" },
+            7: { en: "Seven (سيفين)", it: "Sette (سيتّي)", fr: "Sept (سيت)", de: "Sieben (زيبن)", ru: "Семь (سيم)", pol: "Siedem (شييدم)", cz: "Sedm (سيدم)", svk: "Sedem (سيدم)", ukr: "Сім (سيم)" },
+            8: { en: "Eight (أيت)", it: "Otto (أوتّو)", fr: "Huit (ويت)", de: "Acht (أخت)", ru: "Восемь (فوسيم)", pol: "Osiem (أوشيم)", cz: "Osm (أوسم)", svk: "Osem (أوسم)", ukr: "Вісім (فисيم)" },
+            9: { en: "Nine (ناين)", it: "Nove (نوفي)", fr: "Neuf (نوف)", de: "Neun (نوين)", ru: "Девять (ديفيت)", pol: "Dziewięć (جيفيينتش)", cz: "Devět (ديفيت)", svk: "Deväť (ديفيت)", ukr: "Дев'ять (ديفيت)" },
+            10: { en: "Ten (تين)", it: "Dieci (دييتشي)", fr: "Dix (ديس)", de: "Zehn (تسين)", ru: "Десять (ديсيت)", pol: "Dziesięć (جيسيينتش)", cz: "Deset (ديسيت)", svk: "Desať (ديсيت)", ukr: "Десять (ديсيت)" },
+            20: { en: "Twenty (توينتي)", it: "Venti (فينتي)", fr: "Vingt (فان)", de: "Zwanzig (تسفانتسيش)", ru: "Двадцать (دفادتسات)", pol: "Dzieścia (جيسيا)", cz: "Dvacet (دفاتسيت)", svk: "Dvadať (دفادتسيت)", ukr: "Двадцять (دفادِتسيات)" },
+            30: { en: "Thirty (ثيرتي)", it: "Trenta (ترينتا)", fr: "Trente (ترانت)", de: "Dreißig (درايزيش)", ru: "Тридцать (تريدتسات)", pol: "Trzyści (تشيشتي)", cz: "Třicet (تريتسيت)", svk: "Tridsať (تريدسيت)", ukr: "Тридцять (تريدتسيات)" },
+            40: { en: "Forty (فورتي)", it: "Quaranta (كوارانتا)", fr: "Quarante (كارانت)", de: "Vierzig (فيرتسيش)", ru: "Сорок (سوروك)", pol: "Czterdzieści (شتيرجيسْتي)", cz: "Čtyřicet (تشتيريتسيت)", svk: "Štyridsať (شتيريدسيت)", ukr: "Сорок (سوروك)" },
+            50: { en: "Fifty (فيفتي)", it: "Cinquanta (تشينكوانتا)", fr: "Cinquante (سانكانت)", de: "Fünfzig (فونفتسيش)", ru: "Пятьдесят (بيатديسيات)", pol: "Pięćdziesiąt (بيينتشجيسيونت)", cz: "Padesát (باديِسات)", svk: "Päťdesiat (باتديسيات)", ukr: "П'ятдесят (بيатديسيات)" }
+        };
+
+        function showNumber(num) {
+            document.getElementById('numTitle').innerText = `الرقم المختار: ${num}`;
+            let data = numberDictionary[num];
+            
+            if(!data) {
+                let base = Math.floor(num / 10) * 10;
+                let single = num % 10;
+                let baseData = numberDictionary[base];
+                let singleData = numberDictionary[single];
+                
+                data = {
+                    en: `${baseData.en.split(' ')[0]}-${singleData.en.split(' ')[0].toLowerCase()} (${baseData.en.split('(')[1].replace(')', '')} ${singleData.en.split('(')[1]}`,
+                    it: `${baseData.it.split(' ')[0]} ${singleData.it.split(' ')[0].toLowerCase()} (${baseData.it.split('(')[1].replace(')', '')} ${singleData.it.split('(')[1]}`,
+                    fr: `${baseData.fr.split(' ')[0]}-${singleData.fr.split(' ')[0].toLowerCase()} (${baseData.fr.split('(')[1].replace(')', '')} ${singleData.fr.split('(')[1]}`,
+                    de: `${singleData.de.split(' ')[0]}und${baseData.de.split(' ')[0].toLowerCase()} (${singleData.de.split('(')[1].replace(')', '')} أوند ${baseData.de.split('(')[1]}`,
+                    ru: `${baseData.ru.split(' ')[0]} ${singleData.ru.split(' ')[0].toLowerCase()} (${baseData.ru.split('(')[1].replace(')', '')} ${singleData.ru.split('(')[1]}`,
+                    pol: `${baseData.pol.split(' ')[0]} ${singleData.pol.split(' ')[0].toLowerCase()} (${baseData.pol.split('(')[1].replace(')', '')} ${singleData.pol.split('(')[1]}`,
+                    cz: `${baseData.cz.split(' ')[0]} ${singleData.cz.split(' ')[0].toLowerCase()} (${baseData.cz.split('(')[1].replace(')', '')} ${singleData.cz.split('(')[1]}`,
+                    svk: `${baseData.svk.split(' ')[0]} ${singleData.svk.split(' ')[0].toLowerCase()} (${baseData.svk.split('(')[1].replace(')', '')} ${singleData.svk.split('(')[1]}`,
+                    ukr: `${baseData.ukr.split(' ')[0]} ${singleData.ukr.split(' ')[0].toLowerCase()} (${baseData.ukr.split('(')[1].replace(')', '')} ${singleData.ukr.split('(')[1]}`
+                };
+            }
+
+            document.getElementById('numBody').innerHTML = `
+                <p><strong>🇬🇧 English:</strong> <span class="font-bold">${data.en}</p>
+                <p><strong>🇮🇹 Italiano:</strong> <span class="font-bold">${data.it}</p>
+                <p><strong>🇫🇷 Français:</strong> <span class="font-bold">${data.fr}</p>
+                <p><strong>🇩🇪 Deutsch:</strong> <span class="font-bold">${data.de}</p>
+                <p><strong>🇷🇺 Русский:</strong> <span class="font-bold">${data.ru}</p>
+                <p><strong>🇵🇱 Polski:</strong> <span class="font-bold">${data.pol}</p>
+                <p><strong>🇨🇿 Čeština:</strong> <span class="font-bold">${data.cz}</p>
+                <p><strong>🇸🇰 Slovenčina:</strong> <span class="font-bold">${data.svk}</p>
+                <p><strong>🇺🇦 Українська:</strong> <span class="font-bold">${data.ukr}</p>
+            `;
+        }
+
+        // Global search function
+        function performSearch() {
+            const query = document.getElementById('globalSearch').value.toLowerCase();
+            const targets = document.querySelectorAll('.phrase-item-card, #vocabTable tbody tr, .essential-lang-card, .act-lang-box');
+            targets.forEach(el => {
+                if (el.innerText.toLowerCase().includes(query)) {
+                    el.style.opacity = '1';
+                } else if (query !== '') {
+                    el.style.opacity = '0.25';
+                } else {
+                    el.style.opacity = '1';
+                }
+            });
+        }
+
+        // Vocab table search filter
+        function filterVocabTable() {
+            const query = document.getElementById('vocabSearchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#vocabTable tbody tr');
+            rows.forEach(row => {
+                if(row.innerText.toLowerCase().includes(query)) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        // Copy directly from any arbitrary string
+        function copyToClipboardText(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            // Toast feedback
+            const toast = document.getElementById('toastBox');
+            toast.classList.remove('translate-y-24');
+            toast.classList.add('translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0');
+                toast.classList.add('translate-y-24');
+            }, 2500);
+        }
+
+        // Phrase tab categorization filtering
+        function filterPhrases(category) {
+            const cards = document.querySelectorAll('.phrase-item-card');
+            const tabs = ['all', 'welcome', 'hotel', 'activities'];
+            
+            tabs.forEach(tab => {
+                const el = document.getElementById('phrase-tab-' + tab);
+                if (tab === category) {
+                    el.className = "bg-orange-500 text-white text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold";
+                } else {
+                    el.className = "bg-white text-slate-600 text-[11px] px-3 py-1.5 rounded-lg shrink-0 font-bold border border-slate-200";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function() {
+            initApp();
+            switchEssentialLang('eng');
+            showNumber(1);
+        };
+    </script>
+</body>
+</html>
